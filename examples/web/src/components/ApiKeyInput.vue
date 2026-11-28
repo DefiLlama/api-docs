@@ -119,7 +119,9 @@ const switchToFreeApi = () => {
       </p>
       <p class="description">
         Your API key is sent in the <b><code>x-api-key</code></b> header of
-        requests to <b><code>https://pro-api.llama.fi</code></b>.
+        requests to <b><code>https://pro-api.llama.fi</code></b>. The
+        <code>/usage</code> request puts it at the end of the URL path
+        instead.
         <br />
         When your API key is set, free endpoints switch to their pro-api.llama.fi
         versions and use the API plan’s higher rate limits.
