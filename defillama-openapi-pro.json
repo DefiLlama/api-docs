@@ -15954,7 +15954,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get list of all institutions with Digital Asset Treasury data",
-        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs, RIC and status.",
+        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status.",
         "responses": {
           "200": {
             "description": "successful operation",
@@ -16054,12 +16054,6 @@
                                   "nullable": true,
                                   "description": "Share-class FIGI, the same on every listing of one share",
                                   "example": "BBG001SC7PX1"
-                                },
-                                "ric": {
-                                  "type": "string",
-                                  "nullable": true,
-                                  "description": "LSEG Reuters Instrument Code from Open PermID, null when PermID has none for the main market. A retired RIC ends in ^ plus a month letter and year (BTM.OQ^E26).",
-                                  "example": "MSTR.OQ"
                                 },
                                 "status": {
                                   "type": "array",
@@ -16348,7 +16342,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get individual institution Digital Asset Treasury details",
-        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs, RIC and status.",
+        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status.",
         "parameters": [
           {
             "name": "symbol",
@@ -16455,12 +16449,6 @@
                             "nullable": true,
                             "description": "Share-class FIGI, the same on every listing of one share",
                             "example": "BBG001SC7PX1"
-                          },
-                          "ric": {
-                            "type": "string",
-                            "nullable": true,
-                            "description": "LSEG Reuters Instrument Code from Open PermID, null when PermID has none for the main market. A retired RIC ends in ^ plus a month letter and year (BTM.OQ^E26).",
-                            "example": "MSTR.OQ"
                           },
                           "status": {
                             "type": "array",
