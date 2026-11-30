@@ -1,6 +1,6 @@
 #!/bin/sh
 # Removes the parts of upstream Scalar that the docs site does not use, to keep the repo and
-# `pnpm install` light. Run it after every `git merge upstream/main`: upstream keeps changing these
+# `pnpm install` light. Run it after every `git merge scalar/main`: upstream keeps changing these
 # folders, so a merge brings files back or stops on "deleted by us" conflicts, which this also resolves.
 #
 # Before adding a package here, check that @scalar-examples/web does not depend on it, directly or

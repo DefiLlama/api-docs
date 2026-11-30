@@ -4,7 +4,9 @@ dist/
 .env
 .next
 .turbo
-.claude
+**/.claude/*
+!/.claude/settings.json
+!/.claude/hooks/
 .wrangler/
 *.tgz
 *.tsbuildinfo
