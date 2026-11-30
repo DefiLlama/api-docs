@@ -37,10 +37,13 @@ The one patch inside Scalar is `packages/api-reference/src/components/Operations
 ## Syncing with upstream Scalar
 
 ```bash
-git fetch upstream
-git merge upstream/main
+git remote add scalar https://github.com/scalar/scalar.git
+git fetch scalar
+git merge scalar/main
 sh scripts/prune-upstream.sh
 ```
+
+Add the remote once per clone, named `scalar`, never `upstream`. This repository is a GitHub fork of scalar/scalar, and `gh` targets a remote named `upstream` before `origin`, so a plain `gh pr create` opens the pull request on Scalar's repository. A clone that already has the `upstream` remote renames it once with `git remote rename upstream scalar`. `.claude/hooks/gh-target-guard.mjs` also refuses, in Claude Code sessions, any `gh` command that writes to a pull request, issue or release outside DefiLlama/api-docs.
 
 The repository only keeps what the docs site builds from. `scripts/prune-upstream.sh` removes the rest of upstream Scalar (its docs site, integrations, desktop app, examples, the packages the site does not depend on, and Scalar's release, editor and agent files), and also resolves the "deleted by us" conflicts upstream changes to those folders cause.
 
