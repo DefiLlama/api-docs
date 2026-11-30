@@ -878,7 +878,7 @@ Returns: {id, name, address, symbol, url, description, chain, logo, audits, audi
 ### GET /etfs/snapshot
 **Base URL:** `https://pro-api.llama.fi`
 Get ETFs and their metrics (aum, flows, fees...)
-Returns: array of {ticker, timestamp, asset, issuer, etf_name, custodian, pct_fee, url, flows, aum, volume}
+Returns: array of {ticker, timestamp, asset, issuer, etf_name, custodian, pct_fee, url, flows, aum, aum_as_of, aum_source, volume}
 
 ### GET /etfs/flows
 **Base URL:** `https://pro-api.llama.fi`
@@ -974,7 +974,7 @@ Get individual institution Digital Asset Treasury details
 
 **Parameters:**
   - `symbol` (path, string, required) — Institution ticker symbol (e.g., MSTR for MicroStrategy) Example: `MSTR`
-Returns: {institutionId, ticker, name, type, rank, price, priceChange24h, volume24h, fd_realized, fd_realistic, fd_max, mcap_realized, mcap_realistic, mcap_max, realized_mNAV, realistic_mNAV, max_mNAV, totalCost, totalUsdValue, assets, assetsMeta, ohlcv, assetValue, stats, transactions, lastUpdated}
+Returns: {institutionId, ticker, name, type, country, lei, cik, listings, rank, price, priceChange24h, volume24h, fd_realized, fd_realistic, fd_max, mcap_realized, mcap_realistic, mcap_max, realized_mNAV, realistic_mNAV, max_mNAV, totalCost, totalUsdValue, assets, assetsMeta, ohlcv, assetValue, stats, transactions, lastUpdated}
 
 ---
 
