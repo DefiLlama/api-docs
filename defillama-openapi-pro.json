@@ -15954,7 +15954,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get list of all institutions with Digital Asset Treasury data",
-        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: country of incorporation, LEI, SEC CIK and every listing with its exchange, MIC, ISIN and FIGIs.",
+        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs, RIC and status.",
         "responses": {
           "200": {
             "description": "successful operation",
@@ -15989,14 +15989,13 @@
                           },
                           "country": {
                             "type": "string",
-                            "nullable": true,
-                            "description": "ISO 3166 alpha-2 country of incorporation, null when unknown",
-                            "example": "US"
+                            "description": "Head-office country, an ISO 3166 alpha-3 code",
+                            "example": "USA"
                           },
                           "lei": {
                             "type": "string",
                             "nullable": true,
-                            "description": "Legal Entity Identifier from GLEIF, null when no GLEIF record matched the company",
+                            "description": "Legal Entity Identifier from GLEIF, null when the company has none",
                             "example": "549300WQTWEJUEHXQX21"
                           },
                           "cik": {
@@ -16007,7 +16006,7 @@
                           },
                           "listings": {
                             "type": "array",
-                            "description": "Every place the company's shares trade, primary listing first; empty when no listing is known. Metaplanet has three: 3350 on the Tokyo Stock Exchange (primary), MTPLF on OTC Markets and its ADR MPJPY. An ADR has its own ISIN, while two listings of one share repeat the same ISIN. The top-level ticker is DefiLlama's key for the company and can differ from every listing ticker: the company stored as LMFA now trades as PWCM.",
+                            "description": "Every place the company's shares trade or traded. The first listing is the primary one, where most of the trading happens, and the other live listings follow by volume. Symbols that no longer trade, such as a ticker the company has since changed, sit at the end with a not-trading status. Metaplanet has three live listings: 3350 on the Tokyo Stock Exchange (primary), MTPLF on OTC Markets and its ADR MPJPY. An ADR has its own ISIN, while two listings of one share repeat the same ISIN. Empty when no listing is known.",
                             "items": {
                               "type": "object",
                               "properties": {
@@ -16029,8 +16028,14 @@
                                 "isin": {
                                   "type": "string",
                                   "nullable": true,
-                                  "description": "ISIN of the security traded on this listing",
+                                  "description": "ISIN of the security traded on this listing, null when none is on record",
                                   "example": "US5949724083"
+                                },
+                                "cusip": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "CUSIP (CINS for Cayman and BVI issuers), null when none is on record",
+                                  "example": "594972408"
                                 },
                                 "figi": {
                                   "type": "string",
@@ -16050,10 +16055,26 @@
                                   "description": "Share-class FIGI, the same on every listing of one share",
                                   "example": "BBG001SC7PX1"
                                 },
-                                "isPrimary": {
-                                  "type": "boolean",
-                                  "description": "True for the primary listing",
-                                  "example": true
+                                "ric": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "LSEG Reuters Instrument Code from Open PermID, null when PermID has none for the main market. A retired RIC ends in ^ plus a month letter and year (BTM.OQ^E26).",
+                                  "example": "MSTR.OQ"
+                                },
+                                "status": {
+                                  "type": "array",
+                                  "description": "Exactly one of trading and not-trading, plus any detail: former-symbol for a ticker the company no longer uses, pre-merger for a SPAC symbol ahead of its merger",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": ["trading", "not-trading", "former-symbol", "pre-merger"]
+                                  },
+                                  "example": ["trading"]
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "Short context, null when there is none",
+                                  "example": "Former symbol, now SGRX"
                                 }
                               }
                             }
@@ -16327,7 +16348,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get individual institution Digital Asset Treasury details",
-        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: country of incorporation, LEI, SEC CIK and every listing with its exchange, MIC, ISIN and FIGIs.",
+        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs, RIC and status.",
         "parameters": [
           {
             "name": "symbol",
@@ -16369,14 +16390,13 @@
                     },
                     "country": {
                       "type": "string",
-                      "nullable": true,
-                      "description": "ISO 3166 alpha-2 country of incorporation, null when unknown",
-                      "example": "US"
+                      "description": "Head-office country, an ISO 3166 alpha-3 code",
+                      "example": "USA"
                     },
                     "lei": {
                       "type": "string",
                       "nullable": true,
-                      "description": "Legal Entity Identifier from GLEIF, null when no GLEIF record matched the company",
+                      "description": "Legal Entity Identifier from GLEIF, null when the company has none",
                       "example": "549300WQTWEJUEHXQX21"
                     },
                     "cik": {
@@ -16387,7 +16407,7 @@
                     },
                     "listings": {
                       "type": "array",
-                      "description": "Every place the company's shares trade, primary listing first; empty when no listing is known. Metaplanet has three: 3350 on the Tokyo Stock Exchange (primary), MTPLF on OTC Markets and its ADR MPJPY. An ADR has its own ISIN, while two listings of one share repeat the same ISIN. The top-level ticker is DefiLlama's key for the company and can differ from every listing ticker: the company stored as LMFA now trades as PWCM.",
+                      "description": "Every place the company's shares trade or traded. The first listing is the primary one, where most of the trading happens, and the other live listings follow by volume. Symbols that no longer trade, such as a ticker the company has since changed, sit at the end with a not-trading status. Metaplanet has three live listings: 3350 on the Tokyo Stock Exchange (primary), MTPLF on OTC Markets and its ADR MPJPY. An ADR has its own ISIN, while two listings of one share repeat the same ISIN. Empty when no listing is known.",
                       "items": {
                         "type": "object",
                         "properties": {
@@ -16409,8 +16429,14 @@
                           "isin": {
                             "type": "string",
                             "nullable": true,
-                            "description": "ISIN of the security traded on this listing",
+                            "description": "ISIN of the security traded on this listing, null when none is on record",
                             "example": "US5949724083"
+                          },
+                          "cusip": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "CUSIP (CINS for Cayman and BVI issuers), null when none is on record",
+                            "example": "594972408"
                           },
                           "figi": {
                             "type": "string",
@@ -16430,10 +16456,26 @@
                             "description": "Share-class FIGI, the same on every listing of one share",
                             "example": "BBG001SC7PX1"
                           },
-                          "isPrimary": {
-                            "type": "boolean",
-                            "description": "True for the primary listing",
-                            "example": true
+                          "ric": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "LSEG Reuters Instrument Code from Open PermID, null when PermID has none for the main market. A retired RIC ends in ^ plus a month letter and year (BTM.OQ^E26).",
+                            "example": "MSTR.OQ"
+                          },
+                          "status": {
+                            "type": "array",
+                            "description": "Exactly one of trading and not-trading, plus any detail: former-symbol for a ticker the company no longer uses, pre-merger for a SPAC symbol ahead of its merger",
+                            "items": {
+                              "type": "string",
+                              "enum": ["trading", "not-trading", "former-symbol", "pre-merger"]
+                            },
+                            "example": ["trading"]
+                          },
+                          "note": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Short context, null when there is none",
+                            "example": "Former symbol, now SGRX"
                           }
                         }
                       }
