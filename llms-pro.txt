@@ -878,7 +878,7 @@ Returns: {id, name, address, symbol, url, description, chain, logo, audits, audi
 ### GET /etfs/snapshot
 **Base URL:** `https://pro-api.llama.fi`
 Get ETFs and their metrics (aum, flows, fees...)
-Returns: array of {ticker, timestamp, asset, issuer, etf_name, custodian, pct_fee, url, flows, aum, volume}
+Returns: array of {ticker, timestamp, asset, issuer, etf_name, custodian, pct_fee, url, flows, aum, aum_as_of, aum_source, volume}
 
 ### GET /etfs/flows
 **Base URL:** `https://pro-api.llama.fi`

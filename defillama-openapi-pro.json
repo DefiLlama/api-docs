@@ -14425,6 +14425,16 @@
                         "type": "number",
                         "description": "Assets under management"
                       },
+                      "aum_as_of": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Date the issuer's number describes (YYYY-MM-DD)"
+                      },
+                      "aum_source": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "How aum was computed: coins_held is the coins the issuer reports times the coin price, and issuer_net_assets is the issuer's own net assets."
+                      },
                       "volume": {
                         "type": "number",
                         "description": "Trading volume"
@@ -14444,6 +14454,8 @@
                     "url": "https://www.blackrock.com/us/individual/products/333011/ishares-bitcoin-trust",
                     "flows": -68700000,
                     "aum": 87276718199,
+                    "aum_as_of": "2025-08-18",
+                    "aum_source": "coins_held",
                     "volume": 453293317.84999996
                   }
                 ]
