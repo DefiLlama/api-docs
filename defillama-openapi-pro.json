@@ -4473,7 +4473,8 @@
                                 "curve-gauge",
                                 "tokemak",
                                 "staking-rewards",
-                                "usual"
+                                "usual",
+                                "kamino-farm"
                               ]
                             },
                             "example": ["aave-v3", "merkl"]
@@ -4799,7 +4800,8 @@
                               "curve-gauge",
                               "tokemak",
                               "staking-rewards",
-                              "usual"
+                              "usual",
+                              "kamino-farm"
                             ]
                           },
                           "example": ["aave-v3", "merkl"]
