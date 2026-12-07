@@ -20642,7 +20642,7 @@
         "tags": ["RWA"],
         "x-api-plan-only": true,
         "summary": "Get historical RWA metric breakdown by chain",
-        "description": "Returns time series rows with one column per chain for the selected RWA metric.\n\n**Response:** Each chain's value is the sum of its assets for that day.\n- **Missing day:** an asset counts at the straight line between its two nearest stored days, or at 0 when the earlier one is 0.\n- **Stale asset:** it keeps its last value for up to 30 days, then leaves the sum.\n- **No smoothing:** stored values are shown as they are.\n- **Start:** a chain's column begins at its first value above 0.",
+        "description": "Returns time series rows with one column per chain for the selected RWA metric.\n\n**Response:** Each chain's value is the sum of its assets for that day.\n- **Missing day:** an asset counts at the straight line between its two nearest stored days, or at 0 when the earlier one is 0.\n- **Stale asset:** it keeps its last value for up to 30 days, then leaves the sum.\n- **No smoothing:** stored values are shown as they are.\n- **Start:** a chain's column begins once any of its three metrics is above 0.",
         "parameters": [
           {
             "name": "key",

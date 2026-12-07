@@ -1132,4 +1132,4 @@ Returns: array of {timestamp}
 - **Missing day:** an asset counts at the straight line between its two nearest stored days, or at 0 when the earlier one is 0.
 - **Stale asset:** it keeps its last value for up to 30 days, then leaves the sum.
 - **No smoothing:** stored values are shown as they are.
-- **Start:** a chain's column begins at its first value above 0.
+- **Start:** a chain's column begins once any of its three metrics is above 0.
