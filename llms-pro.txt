@@ -1115,6 +1115,11 @@ Get historical RWA chart data for a chain
 **Parameters:**
   - `chain` (path, string, required) — Chain display name. The API normalizes it to the internal RWA slug. Example: `Ethereum`
 Returns: array of {timestamp, onChainMcap, activeAum, defiActiveTvl}
+**Response:** Each point is the sum of the chain's assets for that day.
+- **Missing day:** an asset counts at the straight line between its two nearest stored days, or at 0 when the earlier one is 0.
+- **Stale asset:** it keeps its last value for up to 30 days, then leaves the sum.
+- **No smoothing:** stored values are shown as they are.
+- **Start:** an asset counts from its first stored day.
 
 ### GET /rwa/chart/chain-breakdown
 **Base URL:** `https://pro-api.llama.fi`
@@ -1123,3 +1128,8 @@ Get historical RWA metric breakdown by chain
 **Parameters:**
   - `key` (query, string, optional) — Metric to break down by chain, defaults to `onChainMcap`. `onChainMcap` is Onchain AUM, `activeAum` is Active AUM and `defiActiveTvl` is DeFi Active TVL. The retired spelling `activeMcap` is still accepted here. (one of: onChainMcap, activeAum, defiActiveTvl) Example: `activeAum`
 Returns: array of {timestamp}
+**Response:** Each chain's value is the sum of its assets for that day.
+- **Missing day:** an asset counts at the straight line between its two nearest stored days, or at 0 when the earlier one is 0.
+- **Stale asset:** it keeps its last value for up to 30 days, then leaves the sum.
+- **No smoothing:** stored values are shown as they are.
+- **Start:** a chain's column begins once any of its three metrics is above 0.
