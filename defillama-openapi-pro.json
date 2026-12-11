@@ -14746,7 +14746,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get list of all institutions with Digital Asset Treasury data",
-        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status. It also carries disclosed cost basis and unrealized PnL, 30-day changes in holdings, the latest transactions, and daily history of the total value held. mNAV is published only for companies categorised as treasury, and not before their treasury start date. Each company has one unbroken daily history: it starts after the last day its crypto treasury was under 2% of its market cap (mNAV above 50), and a company whose latest day is above 50 has no mNAV.",
+        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status. It also carries disclosed cost basis and unrealized PnL, 30-day changes in holdings, the latest transactions, and daily history of the total value held. mNAV is published only for companies categorised as treasury.",
         "responses": {
           "200": {
             "description": "successful operation",
@@ -15173,7 +15173,7 @@
                           }
                         }
                       },
-                      "description": "Historical mNAV by asset, then by institution ticker. mNAV is published only for companies categorised as treasury, and not before their treasury start date. Each company has one unbroken daily history: it starts after the last day its crypto treasury was under 2% of its market cap (mNAV above 50), and a company whose latest day is above 50 has no mNAV."
+                      "description": "Historical mNAV by asset, then by institution ticker. mNAV is published only for companies categorised as treasury."
                     },
                     "assetPrices": {
                       "type": "object",
@@ -15348,7 +15348,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get individual institution Digital Asset Treasury details",
-        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status. It also carries disclosed cost basis and unrealized PnL, and 30-day changes in holdings. mNAV is published only for companies categorised as treasury, and not before their treasury start date. Each company has one unbroken daily history: it starts after the last day its crypto treasury was under 2% of its market cap (mNAV above 50), and a company whose latest day is above 50 has no mNAV.",
+        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status. It also carries disclosed cost basis and unrealized PnL, and 30-day changes in holdings. mNAV is published only for companies categorised as treasury.",
         "parameters": [
           {
             "name": "symbol",
