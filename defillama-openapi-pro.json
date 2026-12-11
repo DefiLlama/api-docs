@@ -14746,7 +14746,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get list of all institutions with Digital Asset Treasury data",
-        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status.",
+        "description": "Returns comprehensive data about institutions holding digital assets, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). Each institution also carries its identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status. It also carries disclosed cost basis and unrealized PnL, 30-day changes in holdings, the latest transactions, and daily history of the total value held. mNAV is published only for companies categorised as treasury, and not before their treasury start date. Each company has one unbroken daily history: it starts after the last day its crypto treasury was under 2% of its market cap (mNAV above 50), and a company whose latest day is above 50 has no mNAV.",
         "responses": {
           "200": {
             "description": "successful operation",
@@ -14871,11 +14871,13 @@
                           },
                           "priceChange24h": {
                             "type": "number",
-                            "description": "24h price change percentage"
+                            "nullable": true,
+                            "description": "24h price change percentage. Null when the listing has no recent quote"
                           },
                           "volume24h": {
                             "type": "number",
-                            "description": "24h trading volume"
+                            "nullable": true,
+                            "description": "24h trading volume. Null when the listing has no recent quote"
                           },
                           "mcapRealized": {
                             "type": "number",
@@ -14891,15 +14893,23 @@
                           },
                           "realized_mNAV": {
                             "type": "number",
-                            "description": "Ratio of marketcap to crypto treasury using current shares"
+                            "nullable": true,
+                            "description": "Ratio of marketcap to crypto treasury using current shares. Null when no mNAV is published for the company"
                           },
                           "realistic_mNAV": {
                             "type": "number",
-                            "description": "Ratio accounting for unavoidable dilution"
+                            "nullable": true,
+                            "description": "Ratio accounting for unavoidable dilution. Null when no mNAV is published for the company"
                           },
                           "max_mNAV": {
                             "type": "number",
-                            "description": "Ratio under maximum dilution scenario"
+                            "nullable": true,
+                            "description": "Ratio under maximum dilution scenario. Null when no mNAV is published for the company"
+                          },
+                          "enterprise_mNAV": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Enterprise-value mNAV: (market cap + debt + preferred - cash) / crypto treasury. Only for companies with a tracked capital structure (MSTR), null otherwise"
                           },
                           "totalUsdValue": {
                             "type": "number",
@@ -14907,7 +14917,22 @@
                           },
                           "totalCost": {
                             "type": "number",
-                            "description": "Total cost basis of crypto holdings"
+                            "nullable": true,
+                            "description": "Total disclosed cost basis of crypto holdings. Null unless every held asset has a disclosed cost basis"
+                          },
+                          "totalUnrealizedPnl": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "totalUsdValue minus totalCost. Null when totalCost is null or a held asset has no spot price"
+                          },
+                          "totalUnrealizedPnlPct": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Total unrealized PnL as a percentage of totalCost"
+                          },
+                          "change30dUsd": {
+                            "type": "number",
+                            "description": "Net 30-day change in holdings across all assets, valued at current spot prices"
                           },
                           "holdings": {
                             "type": "object",
@@ -14920,7 +14945,8 @@
                                 },
                                 "avgPrice": {
                                   "type": "number",
-                                  "description": "Average purchase price"
+                                  "nullable": true,
+                                  "description": "Average purchase price. Null unless the company disclosed the cost: prices estimated from the market are never used"
                                 },
                                 "usdValue": {
                                   "type": "number",
@@ -14928,7 +14954,38 @@
                                 },
                                 "cost": {
                                   "type": "number",
-                                  "description": "Total cost basis"
+                                  "nullable": true,
+                                  "description": "Total cost basis. Null unless the company disclosed the cost: prices estimated from the market are never used"
+                                },
+                                "unrealizedPnl": {
+                                  "type": "number",
+                                  "nullable": true,
+                                  "description": "Current USD value minus cost basis. Null when cost is null or the asset has no spot price"
+                                },
+                                "unrealizedPnlPct": {
+                                  "type": "number",
+                                  "nullable": true,
+                                  "description": "Unrealized PnL as a percentage of cost basis"
+                                },
+                                "costBasisMethod": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "description": "How the cost basis was built: fifo_disclosed when every inflow has a disclosed price, cumulative_disclosed when the company disclosed the cost of its total holdings. Null when there is no disclosed cost basis",
+                                  "enum": ["fifo_disclosed", "cumulative_disclosed"],
+                                  "example": "fifo_disclosed"
+                                },
+                                "change30dAmount": {
+                                  "type": "number",
+                                  "description": "Net change in the amount held over the last 30 days"
+                                },
+                                "change30dPct": {
+                                  "type": "number",
+                                  "nullable": true,
+                                  "description": "30-day change as a percentage of the amount held 30 days ago. Null when nothing was held then"
+                                },
+                                "change30dUsd": {
+                                  "type": "number",
+                                  "description": "30-day change in amount, valued at the current spot price"
                                 },
                                 "transactionCount": {
                                   "type": "integer",
@@ -14973,6 +15030,10 @@
                             "type": "string",
                             "description": "CoinGecko ID"
                           },
+                          "price": {
+                            "type": "number",
+                            "description": "Current spot price in USD"
+                          },
                           "companies": {
                             "type": "integer",
                             "description": "Number of companies holding this asset"
@@ -14988,6 +15049,14 @@
                           "circSupplyPerc": {
                             "type": "number",
                             "description": "Percentage of circulating supply held"
+                          },
+                          "change30dAmount": {
+                            "type": "number",
+                            "description": "Net change in the amount held across all institutions over the last 30 days"
+                          },
+                          "change30dUsd": {
+                            "type": "number",
+                            "description": "30-day change in amount, valued at the current spot price"
                           }
                         }
                       }
@@ -15007,7 +15076,8 @@
                           },
                           "totalCost": {
                             "type": "number",
-                            "description": "Total cost basis"
+                            "nullable": true,
+                            "description": "Total disclosed cost basis. Null unless every held asset has a disclosed cost basis"
                           }
                         }
                       }
@@ -15102,6 +15172,150 @@
                             ]
                           }
                         }
+                      },
+                      "description": "Historical mNAV by asset, then by institution ticker. mNAV is published only for companies categorised as treasury, and not before their treasury start date. Each company has one unbroken daily history: it starts after the last day its crypto treasury was under 2% of its market cap (mNAV above 50), and a company whose latest day is above 50 has no mNAV."
+                    },
+                    "assetPrices": {
+                      "type": "object",
+                      "description": "Current spot price in USD by asset",
+                      "additionalProperties": {
+                        "type": "number"
+                      }
+                    },
+                    "latestTransactions": {
+                      "type": "array",
+                      "description": "The 100 most recent approved transactions across all institutions, newest report date first",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "Transaction ID"
+                          },
+                          "ticker": {
+                            "type": "string",
+                            "description": "Institution ticker",
+                            "example": "MSTR"
+                          },
+                          "companyName": {
+                            "type": "string",
+                            "description": "Institution name"
+                          },
+                          "institutionId": {
+                            "type": "integer",
+                            "description": "Institution ID"
+                          },
+                          "asset": {
+                            "type": "string",
+                            "description": "Asset identifier",
+                            "example": "bitcoin"
+                          },
+                          "assetName": {
+                            "type": "string",
+                            "description": "Asset name",
+                            "example": "Bitcoin"
+                          },
+                          "assetTicker": {
+                            "type": "string",
+                            "description": "Asset ticker",
+                            "example": "BTC"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "Transaction type",
+                            "example": "purchase"
+                          },
+                          "amount": {
+                            "type": "number",
+                            "description": "Amount of asset"
+                          },
+                          "avgPrice": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Disclosed average price per unit. Null when the company did not disclose it"
+                          },
+                          "usdValue": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Disclosed total USD value. Null when the company did not disclose it"
+                          },
+                          "priceSource": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "disclosed when the price comes from the company, null otherwise"
+                          },
+                          "startDate": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Transaction start date"
+                          },
+                          "endDate": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Transaction end date"
+                          },
+                          "reportDate": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Report date"
+                          },
+                          "sourceType": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Source type"
+                          },
+                          "sourceUrl": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Source URL"
+                          },
+                          "sourceNote": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Source note"
+                          }
+                        }
+                      }
+                    },
+                    "totalValueHistory": {
+                      "type": "array",
+                      "description": "Daily USD value of all tracked treasuries: [timestamp, totalUsdValue]",
+                      "items": {
+                        "type": "array",
+                        "items": [
+                          {
+                            "type": "integer",
+                            "description": "Timestamp"
+                          },
+                          {
+                            "type": "number",
+                            "description": "Total USD value"
+                          }
+                        ]
+                      }
+                    },
+                    "assetTotalsHistory": {
+                      "type": "object",
+                      "description": "Daily totals held across all institutions by asset: [timestamp, totalAmount, totalUsdValue]",
+                      "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": [
+                            {
+                              "type": "integer",
+                              "description": "Timestamp"
+                            },
+                            {
+                              "type": "number",
+                              "description": "Total amount held"
+                            },
+                            {
+                              "type": "number",
+                              "description": "Total USD value"
+                            }
+                          ]
+                        }
                       }
                     },
                     "lastUpdated": {
@@ -15134,7 +15348,7 @@
         "tags": ["DAT"],
         "x-api-plan-only": true,
         "summary": "Get individual institution Digital Asset Treasury details",
-        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status.",
+        "description": "Returns detailed data for a specific institution, including mNAV calculations (realized, realistic, maximum) as described in the [DAT Methodology](https://docs.llama.fi/analysts/dat-methodology). It also carries the institution's identifiers: head-office country, LEI, SEC CIK and every listing with its exchange, MIC, ISIN, CUSIP, FIGIs and status. It also carries disclosed cost basis and unrealized PnL, and 30-day changes in holdings. mNAV is published only for companies categorised as treasury, and not before their treasury start date. Each company has one unbroken daily history: it starts after the last day its crypto treasury was under 2% of its market cap (mNAV above 50), and a company whose latest day is above 50 has no mNAV.",
         "parameters": [
           {
             "name": "symbol",
@@ -15270,11 +15484,13 @@
                     },
                     "priceChange24h": {
                       "type": "number",
-                      "description": "24h price change percentage"
+                      "nullable": true,
+                      "description": "24h price change percentage. Null when the listing has no recent quote"
                     },
                     "volume24h": {
                       "type": "number",
-                      "description": "24h trading volume"
+                      "nullable": true,
+                      "description": "24h trading volume. Null when the listing has no recent quote"
                     },
                     "fd_realized": {
                       "type": "string",
@@ -15302,23 +15518,46 @@
                     },
                     "realized_mNAV": {
                       "type": "number",
-                      "description": "Realized mNAV ratio"
+                      "nullable": true,
+                      "description": "Realized mNAV ratio. Null when no mNAV is published for the company"
                     },
                     "realistic_mNAV": {
                       "type": "number",
-                      "description": "Realistic mNAV ratio"
+                      "nullable": true,
+                      "description": "Realistic mNAV ratio. Null when no mNAV is published for the company"
                     },
                     "max_mNAV": {
                       "type": "number",
-                      "description": "Maximum mNAV ratio"
+                      "nullable": true,
+                      "description": "Maximum mNAV ratio. Null when no mNAV is published for the company"
+                    },
+                    "enterprise_mNAV": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Enterprise-value mNAV: (market cap + debt + preferred - cash) / crypto treasury. Only for companies with a tracked capital structure (MSTR), null otherwise"
                     },
                     "totalCost": {
                       "type": "number",
-                      "description": "Total cost basis of crypto holdings"
+                      "nullable": true,
+                      "description": "Total disclosed cost basis of crypto holdings. Null unless every held asset has a disclosed cost basis"
                     },
                     "totalUsdValue": {
                       "type": "number",
                       "description": "Total USD value of crypto holdings"
+                    },
+                    "totalUnrealizedPnl": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "totalUsdValue minus totalCost. Null when totalCost is null or a held asset has no spot price"
+                    },
+                    "totalUnrealizedPnlPct": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Total unrealized PnL as a percentage of totalCost"
+                    },
+                    "change30dUsd": {
+                      "type": "number",
+                      "description": "Net 30-day change in holdings across all assets, valued at current spot prices"
                     },
                     "assets": {
                       "type": "object",
@@ -15331,7 +15570,8 @@
                           },
                           "avgPrice": {
                             "type": "number",
-                            "description": "Average purchase price"
+                            "nullable": true,
+                            "description": "Average purchase price. Null unless the company disclosed the cost: prices estimated from the market are never used"
                           },
                           "usdValue": {
                             "type": "number",
@@ -15339,7 +15579,38 @@
                           },
                           "cost": {
                             "type": "number",
-                            "description": "Total cost basis"
+                            "nullable": true,
+                            "description": "Total cost basis. Null unless the company disclosed the cost: prices estimated from the market are never used"
+                          },
+                          "unrealizedPnl": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Current USD value minus cost basis. Null when cost is null or the asset has no spot price"
+                          },
+                          "unrealizedPnlPct": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Unrealized PnL as a percentage of cost basis"
+                          },
+                          "costBasisMethod": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "How the cost basis was built: fifo_disclosed when every inflow has a disclosed price, cumulative_disclosed when the company disclosed the cost of its total holdings. Null when there is no disclosed cost basis",
+                            "enum": ["fifo_disclosed", "cumulative_disclosed"],
+                            "example": "fifo_disclosed"
+                          },
+                          "change30dAmount": {
+                            "type": "number",
+                            "description": "Net change in the amount held over the last 30 days"
+                          },
+                          "change30dPct": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "30-day change as a percentage of the amount held 30 days ago. Null when nothing was held then"
+                          },
+                          "change30dUsd": {
+                            "type": "number",
+                            "description": "30-day change in amount, valued at the current spot price"
                           }
                         }
                       },
@@ -15449,19 +15720,22 @@
                           },
                           {
                             "type": "number",
+                            "nullable": true,
                             "description": "mNAV - realized"
                           },
                           {
                             "type": "number",
+                            "nullable": true,
                             "description": "mNAV - realistic"
                           },
                           {
                             "type": "number",
+                            "nullable": true,
                             "description": "mNAV - maximum"
                           }
                         ]
                       },
-                      "description": "Compact historical stats: [timestamp, fd_realized, fd_realistic, fd_maximum, mcap_realized, mcap_realistic, mcap_max, mnav_realized, mnav_realistic, mnav_max]"
+                      "description": "Compact historical stats: [timestamp, fd_realized, fd_realistic, fd_maximum, mcap_realized, mcap_realistic, mcap_max, mnav_realized, mnav_realistic, mnav_max]. Every priced day is listed; the three mNAV values are null on a day with no published mNAV"
                     },
                     "transactions": {
                       "type": "array",
@@ -15483,11 +15757,25 @@
                           },
                           "avg_price": {
                             "type": "string",
-                            "description": "Average price per unit"
+                            "nullable": true,
+                            "description": "Average price per unit. Null when not disclosed"
                           },
                           "usd_value": {
                             "type": "string",
-                            "description": "Total USD value"
+                            "nullable": true,
+                            "description": "Total USD value. Null when not disclosed"
+                          },
+                          "price_source": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "disclosed when the price comes from the company, estimated when it was taken from the market, null when unknown",
+                            "example": "disclosed"
+                          },
+                          "confidence": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Extraction confidence between 0 and 1. Null when none was recorded",
+                            "example": "0.95"
                           },
                           "start_date": {
                             "type": "string",
@@ -15501,8 +15789,9 @@
                           },
                           "report_date": {
                             "type": "string",
-                            "format": "date",
-                            "description": "Report date"
+                            "nullable": true,
+                            "description": "Report date",
+                            "format": "date"
                           },
                           "type": {
                             "type": "string",
@@ -15516,10 +15805,12 @@
                           },
                           "source_url": {
                             "type": "string",
+                            "nullable": true,
                             "description": "Source URL"
                           },
                           "source_note": {
                             "type": "string",
+                            "nullable": true,
                             "description": "Source note with transaction details"
                           },
                           "is_approved": {
