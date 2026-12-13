@@ -14971,7 +14971,7 @@
                                   "type": "string",
                                   "nullable": true,
                                   "description": "How the cost basis was built: fifo_disclosed when every inflow has a disclosed price, cumulative_disclosed when the company disclosed the cost of its total holdings. Null when there is no disclosed cost basis",
-                                  "enum": ["fifo_disclosed", "cumulative_disclosed"],
+                                  "enum": ["fifo_disclosed", "cumulative_disclosed", null],
                                   "example": "fifo_disclosed"
                                 },
                                 "change30dAmount": {
@@ -15596,7 +15596,7 @@
                             "type": "string",
                             "nullable": true,
                             "description": "How the cost basis was built: fifo_disclosed when every inflow has a disclosed price, cumulative_disclosed when the company disclosed the cost of its total holdings. Null when there is no disclosed cost basis",
-                            "enum": ["fifo_disclosed", "cumulative_disclosed"],
+                            "enum": ["fifo_disclosed", "cumulative_disclosed", null],
                             "example": "fifo_disclosed"
                           },
                           "change30dAmount": {
