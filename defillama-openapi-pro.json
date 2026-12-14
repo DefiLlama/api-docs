@@ -123,7 +123,7 @@
     },
     {
       "name": "Exchanges",
-      "description": "Market data for centralized and decentralized exchanges: volume, open interest, order book depth, normalized volume, fees, reserves, execution quality and a quality rank, per exchange, per market and per token.\n\nEvery figure is split into three segments: `spot`, `linear_perp` (perpetuals margined and settled in a quote asset such as USDT) and `inverse_perp` (perpetuals margined and settled in the underlying coin). The two kinds of perpetual are never added into one figure.\n\nA missing observation is `null`, never zero. An order book shared by two exchanges is counted once in every total."
+      "description": "Market data for centralized and decentralized exchanges: volume, open interest, order book depth, normalized volume, fees, reserves, execution quality and a quality rank, per exchange, per market and per token.\n\nEvery figure is split into three segments: `spot`, USD perps (`linear_perp`: perpetuals margined and settled in a quote asset such as USDT) and COIN perps (`inverse_perp`: perpetuals margined and settled in the underlying coin). The two kinds of perpetual are never added into one figure.\n\nA missing observation is `null`, never zero. An order book shared by two exchanges is counted once in every total."
     },
     {
       "name": "active users",
@@ -21047,13 +21047,13 @@
                             "inverse_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
-                              "description": "Inverse perpetual volume over the last 24 hours, USD.",
+                              "description": "COIN perp volume over the last 24 hours, USD.",
                               "example": 2181086297.5386796
                             },
                             "linear_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
-                              "description": "Linear perpetual volume over the last 24 hours, USD.",
+                              "description": "USD perp volume over the last 24 hours, USD.",
                               "example": 87125150319.888
                             },
                             "reserves_usd": {
@@ -21070,7 +21070,7 @@
                             "total_trading_volume_24h": {
                               "type": "number",
                               "nullable": true,
-                              "description": "Spot plus linear perpetual plus inverse perpetual volume over the last 24 hours, USD.",
+                              "description": "Spot plus USD perp plus COIN perp volume over the last 24 hours, USD.",
                               "example": 106851300577.23326
                             },
                             "tracked": {
@@ -21092,12 +21092,12 @@
                             "inverse_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
-                              "description": "Inverse perpetual volume over the last 24 hours, USD."
+                              "description": "COIN perp volume over the last 24 hours, USD."
                             },
                             "linear_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
-                              "description": "Linear perpetual volume over the last 24 hours, USD.",
+                              "description": "USD perp volume over the last 24 hours, USD.",
                               "example": 12977462026.79959
                             },
                             "reserves_usd": {
@@ -21114,7 +21114,7 @@
                             "total_trading_volume_24h": {
                               "type": "number",
                               "nullable": true,
-                              "description": "Spot plus linear perpetual plus inverse perpetual volume over the last 24 hours, USD.",
+                              "description": "Spot plus USD perp plus COIN perp volume over the last 24 hours, USD.",
                               "example": 13050947018.463852
                             },
                             "tracked": {
@@ -21132,13 +21132,13 @@
                         "inverse_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
-                          "description": "Inverse perpetual volume over the last 24 hours, USD.",
+                          "description": "COIN perp volume over the last 24 hours, USD.",
                           "example": 2181086297.5386796
                         },
                         "linear_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
-                          "description": "Linear perpetual volume over the last 24 hours, USD.",
+                          "description": "USD perp volume over the last 24 hours, USD.",
                           "example": 100102612346.6876
                         },
                         "reserves_usd": {
@@ -21155,7 +21155,7 @@
                         "total_trading_volume_24h": {
                           "type": "number",
                           "nullable": true,
-                          "description": "Spot plus linear perpetual plus inverse perpetual volume over the last 24 hours, USD.",
+                          "description": "Spot plus USD perp plus COIN perp volume over the last 24 hours, USD.",
                           "example": 119902247595.69713
                         },
                         "tracked": {
@@ -21249,7 +21249,7 @@
                               "inverse_perp": {
                                 "type": "object",
                                 "nullable": true,
-                                "description": "Inverse perpetual fees, or `null`.",
+                                "description": "COIN perp fees, or `null`.",
                                 "properties": {
                                   "maker": {
                                     "type": "number",
@@ -21268,7 +21268,7 @@
                               "linear_perp": {
                                 "type": "object",
                                 "nullable": true,
-                                "description": "Linear perpetual fees, or `null`.",
+                                "description": "USD perp fees, or `null`.",
                                 "properties": {
                                   "maker": {
                                     "type": "number",
@@ -21710,7 +21710,7 @@
                           },
                           "segments": {
                             "type": "object",
-                            "description": "Current figures per segment. Linear perpetuals are margined and settled in a quote asset such as USDT. Inverse perpetuals are margined and settled in the underlying coin. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                            "description": "Current figures per segment. USD perps (`linear_perp`) are margined and settled in a quote asset such as USDT. COIN perps (`inverse_perp`) are margined and settled in the underlying coin. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
                             "additionalProperties": {
                               "type": "object",
                               "properties": {
@@ -21864,13 +21864,13 @@
                               "inverse_perp_volume_24h": {
                                 "type": "number",
                                 "nullable": true,
-                                "description": "Inverse perpetual volume over the last 24 hours, USD.",
+                                "description": "COIN perp volume over the last 24 hours, USD.",
                                 "example": 538806090.6862322
                               },
                               "linear_perp_volume_24h": {
                                 "type": "number",
                                 "nullable": true,
-                                "description": "Linear perpetual volume over the last 24 hours, USD.",
+                                "description": "USD perp volume over the last 24 hours, USD.",
                                 "example": 32786488107.856903
                               },
                               "spot_volume_24h": {
@@ -21882,7 +21882,7 @@
                               "total_trading_volume_24h": {
                                 "type": "number",
                                 "nullable": true,
-                                "description": "Spot plus linear perpetual plus inverse perpetual volume over the last 24 hours, USD.",
+                                "description": "Spot plus USD perp plus COIN perp volume over the last 24 hours, USD.",
                                 "example": 37682485530.30669
                               }
                             }
@@ -22376,7 +22376,7 @@
                         "inverse_perp": {
                           "type": "object",
                           "nullable": true,
-                          "description": "Inverse perpetual fees, or `null`.",
+                          "description": "COIN perp fees, or `null`.",
                           "properties": {
                             "maker": {
                               "type": "number",
@@ -22395,7 +22395,7 @@
                         "linear_perp": {
                           "type": "object",
                           "nullable": true,
-                          "description": "Linear perpetual fees, or `null`.",
+                          "description": "USD perp fees, or `null`.",
                           "properties": {
                             "maker": {
                               "type": "number",
@@ -23025,7 +23025,7 @@
                     },
                     "segments": {
                       "type": "object",
-                      "description": "Current figures per segment. Linear perpetuals are margined and settled in a quote asset such as USDT. Inverse perpetuals are margined and settled in the underlying coin. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Current figures per segment. USD perps (`linear_perp`) are margined and settled in a quote asset such as USDT. COIN perps (`inverse_perp`) are margined and settled in the underlying coin. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
@@ -23179,13 +23179,13 @@
                         "inverse_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
-                          "description": "Inverse perpetual volume over the last 24 hours, USD.",
+                          "description": "COIN perp volume over the last 24 hours, USD.",
                           "example": 547144532.0371876
                         },
                         "linear_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
-                          "description": "Linear perpetual volume over the last 24 hours, USD.",
+                          "description": "USD perp volume over the last 24 hours, USD.",
                           "example": 33768230303.991344
                         },
                         "spot_volume_24h": {
@@ -23197,7 +23197,7 @@
                         "total_trading_volume_24h": {
                           "type": "number",
                           "nullable": true,
-                          "description": "Spot plus linear perpetual plus inverse perpetual volume over the last 24 hours, USD.",
+                          "description": "Spot plus USD perp plus COIN perp volume over the last 24 hours, USD.",
                           "example": 38784639093.067505
                         }
                       }
@@ -23561,7 +23561,7 @@
                                 },
                                 "contract_type": {
                                   "type": "string",
-                                  "description": "`linear` or `inverse` for derivatives, empty for spot.",
+                                  "description": "`linear` for a USD perp, `inverse` for a COIN perp, empty for spot.",
                                   "example": "linear"
                                 },
                                 "depth_ask_max_dist": {
@@ -24407,7 +24407,7 @@
                             },
                             "contract_type": {
                               "type": "string",
-                              "description": "`linear` or `inverse` for derivatives, empty for spot.",
+                              "description": "`linear` for a USD perp, `inverse` for a COIN perp, empty for spot.",
                               "example": "linear"
                             },
                             "depth_ask_max_dist": {
@@ -25090,7 +25090,7 @@
                     },
                     "key": {
                       "type": "array",
-                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `<group>_<segment>_volume` is the daily volume in USD on centralized (`cex`) or decentralized (`dex`) exchanges, `<segment>_oi` the open interest in USD on both, `<segment>_markets` the number of markets active that day. Delisted markets are included and a shared order book is counted once. `price_usd` is the price of the token in USD at the end of the day: the median daily close of its spot markets, taken from the higher-ranked exchanges when any of them traded the token that day. It is `null` on a day no spot market of the token traded.",
+                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `<group>_<segment>_volume` is the daily volume in USD on centralized (`cex`) or decentralized (`dex`) exchanges, `<segment>_oi` the open interest in USD on both, `<segment>_markets` the number of markets active that day; the `linear_perp` columns are USD perps and the `inverse_perp` columns COIN perps. Delisted markets are included and a shared order book is counted once. `price_usd` is the price of the token in USD at the end of the day: the median daily close of its spot markets, taken from the higher-ranked exchanges when any of them traded the token that day. It is `null` on a day no spot market of the token traded.",
                       "items": {
                         "type": "string",
                         "enum": [
