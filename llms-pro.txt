@@ -1193,7 +1193,7 @@ Returns: {cex, coingecko_id, depth_bands, dex, exchange_count, last_updated, mar
 
 ### GET /exchanges/v1/token/{id}/history
 **Base URL:** `https://pro-api.llama.fi`
-Get the daily history of volume, open interest and market count of one token across all exchanges
+Get the daily history of volume, open interest, market count and price of one token across all exchanges
 
 **Parameters:**
   - `id` (path, string, required) — CoinGecko id of the token, the `coingecko_id` of an entry of `GET /exchanges/v1/tokens`. Lower case. Example: `bitcoin`

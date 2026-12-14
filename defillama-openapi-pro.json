@@ -25022,8 +25022,8 @@
       "get": {
         "tags": ["Exchanges"],
         "x-api-plan-only": true,
-        "summary": "Get the daily history of volume, open interest and market count of one token across all exchanges",
-        "description": "Daily volume, open interest and number of markets of the token over all exchanges. Delisted markets are included. Updated once a day; the last entry of `days` is the newest closed UTC day.\n\n**Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.",
+        "summary": "Get the daily history of volume, open interest, market count and price of one token across all exchanges",
+        "description": "Daily volume, open interest, number of markets and price of the token over all exchanges. Delisted markets are included. Updated once a day; the last entry of `days` is the newest closed UTC day.\n\n**Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.",
         "parameters": [
           {
             "name": "id",
@@ -25090,7 +25090,7 @@
                     },
                     "key": {
                       "type": "array",
-                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `<group>_<segment>_volume` is the daily volume in USD on centralized (`cex`) or decentralized (`dex`) exchanges, `<segment>_oi` the open interest in USD on both, `<segment>_markets` the number of markets active that day. Delisted markets are included and a shared order book is counted once.",
+                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `<group>_<segment>_volume` is the daily volume in USD on centralized (`cex`) or decentralized (`dex`) exchanges, `<segment>_oi` the open interest in USD on both, `<segment>_markets` the number of markets active that day. Delisted markets are included and a shared order book is counted once. `price_usd` is the price of the token in USD at the end of the day: the median daily close of its spot markets, taken from the higher-ranked exchanges when any of them traded the token that day. It is `null` on a day no spot market of the token traded.",
                       "items": {
                         "type": "string",
                         "enum": [
@@ -25104,7 +25104,8 @@
                           "inverse_perp_oi",
                           "spot_markets",
                           "linear_perp_markets",
-                          "inverse_perp_markets"
+                          "inverse_perp_markets",
+                          "price_usd"
                         ]
                       }
                     },
