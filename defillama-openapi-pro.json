@@ -123,7 +123,7 @@
     },
     {
       "name": "Exchanges",
-      "description": "Market data for centralized and decentralized exchanges: volume, open interest, order book depth, normalized volume, fees, reserves, execution quality and a quality rank, per exchange, per market and per token.\n\nEvery figure is split into three segments: `spot`, USD perps (`linear_perp`: perpetuals margined and settled in a quote asset such as USDT) and COIN perps (`inverse_perp`: perpetuals margined and settled in the underlying coin). The two kinds of perpetual are never added into one figure.\n\nA missing observation is `null`, never zero. An order book shared by two exchanges is counted once in every total."
+      "description": "Market data for centralized and decentralized exchanges: volume, open interest, order book depth, normalized volume, fees, reserves, execution quality and a quality rank, per exchange, per market and per token.\n\nEvery figure is split into three segments: `spot`, USD perps (`usd_perp`: perpetuals margined and settled in a quote asset such as USDT) and COIN perps (`coin_perp`: perpetuals margined and settled in the underlying coin). The two kinds of perpetual are never added into one figure.\n\nA missing observation is `null`, never zero. An order book shared by two exchanges is counted once in every total."
     },
     {
       "name": "active users",
@@ -21044,13 +21044,13 @@
                           "type": "object",
                           "description": "The same sums over centralized exchanges.",
                           "properties": {
-                            "inverse_perp_volume_24h": {
+                            "coin_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
                               "description": "COIN perp volume over the last 24 hours, USD.",
                               "example": 2181086297.5386796
                             },
-                            "linear_perp_volume_24h": {
+                            "usd_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
                               "description": "USD perp volume over the last 24 hours, USD.",
@@ -21089,12 +21089,12 @@
                           "type": "object",
                           "description": "The same sums over decentralized exchanges.",
                           "properties": {
-                            "inverse_perp_volume_24h": {
+                            "coin_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
                               "description": "COIN perp volume over the last 24 hours, USD."
                             },
-                            "linear_perp_volume_24h": {
+                            "usd_perp_volume_24h": {
                               "type": "number",
                               "nullable": true,
                               "description": "USD perp volume over the last 24 hours, USD.",
@@ -21129,13 +21129,13 @@
                             }
                           }
                         },
-                        "inverse_perp_volume_24h": {
+                        "coin_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
                           "description": "COIN perp volume over the last 24 hours, USD.",
                           "example": 2181086297.5386796
                         },
-                        "linear_perp_volume_24h": {
+                        "usd_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
                           "description": "USD perp volume over the last 24 hours, USD.",
@@ -21178,7 +21178,7 @@
                         "properties": {
                           "capabilities": {
                             "type": "object",
-                            "description": "Per segment, which feeds are collected for the exchange. A capability says the feed exists, not that its latest value is above zero. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                            "description": "Per segment, which feeds are collected for the exchange. A capability says the feed exists, not that its latest value is above zero. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                             "additionalProperties": {
                               "type": "object",
                               "properties": {
@@ -21246,7 +21246,7 @@
                                   }
                                 }
                               },
-                              "inverse_perp": {
+                              "coin_perp": {
                                 "type": "object",
                                 "nullable": true,
                                 "description": "COIN perp fees, or `null`.",
@@ -21265,7 +21265,7 @@
                                   }
                                 }
                               },
-                              "linear_perp": {
+                              "usd_perp": {
                                 "type": "object",
                                 "nullable": true,
                                 "description": "USD perp fees, or `null`.",
@@ -21361,7 +21361,7 @@
                           },
                           "liquidity": {
                             "type": "object",
-                            "description": "Per segment, whose order book the exchange trades on. `null` for a segment the exchange does not have. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                            "description": "Per segment, whose order book the exchange trades on. `null` for a segment the exchange does not have. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                             "additionalProperties": {
                               "type": "object",
                               "nullable": true,
@@ -21399,7 +21399,7 @@
                           },
                           "nvol": {
                             "type": "object",
-                            "description": "Normalized volume per segment: the 24 hour volume, capped by what the order book could support. `null` for a segment without it. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                            "description": "Normalized volume per segment: the 24 hour volume, capped by what the order book could support. `null` for a segment without it. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                             "additionalProperties": {
                               "type": "object",
                               "nullable": true,
@@ -21543,7 +21543,7 @@
                               },
                               "segments": {
                                 "type": "object",
-                                "description": "Position within each segment the exchange has, 1 is best. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                                "description": "Position within each segment the exchange has, 1 is best. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                                 "additionalProperties": {
                                   "type": "integer",
                                   "example": 1
@@ -21710,7 +21710,7 @@
                           },
                           "segments": {
                             "type": "object",
-                            "description": "Current figures per segment. USD perps (`linear_perp`) are margined and settled in a quote asset such as USDT. COIN perps (`inverse_perp`) are margined and settled in the underlying coin. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                            "description": "Current figures per segment. USD perps (`usd_perp`) are margined and settled in a quote asset such as USDT. COIN perps (`coin_perp`) are margined and settled in the underlying coin. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                             "additionalProperties": {
                               "type": "object",
                               "properties": {
@@ -21861,13 +21861,13 @@
                                 "description": "Distinct base assets across all segments.",
                                 "example": 956
                               },
-                              "inverse_perp_volume_24h": {
+                              "coin_perp_volume_24h": {
                                 "type": "number",
                                 "nullable": true,
                                 "description": "COIN perp volume over the last 24 hours, USD.",
                                 "example": 538806090.6862322
                               },
-                              "linear_perp_volume_24h": {
+                              "usd_perp_volume_24h": {
                                 "type": "number",
                                 "nullable": true,
                                 "description": "USD perp volume over the last 24 hours, USD.",
@@ -21941,27 +21941,27 @@
                         "type": "string",
                         "enum": [
                           "cex_spot_volume",
-                          "cex_linear_perp_volume",
-                          "cex_inverse_perp_volume",
-                          "cex_linear_perp_oi",
-                          "cex_inverse_perp_oi",
+                          "cex_usd_perp_volume",
+                          "cex_coin_perp_volume",
+                          "cex_usd_perp_oi",
+                          "cex_coin_perp_oi",
                           "dex_spot_volume",
-                          "dex_linear_perp_volume",
-                          "dex_inverse_perp_volume",
-                          "dex_linear_perp_oi",
-                          "dex_inverse_perp_oi",
+                          "dex_usd_perp_volume",
+                          "dex_coin_perp_volume",
+                          "dex_usd_perp_oi",
+                          "dex_coin_perp_oi",
                           "total_spot_volume",
-                          "total_linear_perp_volume",
-                          "total_inverse_perp_volume",
-                          "total_linear_perp_oi",
-                          "total_inverse_perp_oi",
+                          "total_usd_perp_volume",
+                          "total_coin_perp_volume",
+                          "total_usd_perp_oi",
+                          "total_coin_perp_oi",
                           "total_trading_volume",
                           "cex_spot_active_liquidity",
-                          "cex_linear_perp_active_liquidity",
+                          "cex_usd_perp_active_liquidity",
                           "dex_spot_active_liquidity",
-                          "dex_linear_perp_active_liquidity",
+                          "dex_usd_perp_active_liquidity",
                           "total_spot_active_liquidity",
-                          "total_linear_perp_active_liquidity"
+                          "total_usd_perp_active_liquidity"
                         ]
                       }
                     },
@@ -22021,7 +22021,7 @@
                   "properties": {
                     "capabilities": {
                       "type": "object",
-                      "description": "Per segment, which feeds are collected for the exchange. A capability says the feed exists, not that its latest value is above zero. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Per segment, which feeds are collected for the exchange. A capability says the feed exists, not that its latest value is above zero. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
@@ -22081,7 +22081,7 @@
                       "properties": {
                         "segments": {
                           "type": "object",
-                          "description": "Per segment: the measured markets, merged per asset and then weighted across assets. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                          "description": "Per segment: the measured markets, merged per asset and then weighted across assets. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                           "additionalProperties": {
                             "type": "object",
                             "description": "Further keys, all in basis points and `null` when not measured: `realized_slippage_bps_<size>` (what orders of about that size, up to 20% above it, paid beyond the mid price), `predicted_slippage_bps_<size>` (what the order book shown just before the order promised at that size) and `slip_gap_bps_<size>` (realized minus predicted, median per hour; above zero means fills were worse than the book quoted), with `<size>` one of `1k`, `10k`, `50k`, `100k`, `250k`, `500k`, `1m` in USD; and `markout_bps_<horizon>` (price move after a fill; positive means the price kept moving against the taker), with `<horizon>` one of `1s`, `15s`, `1m`, `5m`.",
@@ -22306,8 +22306,8 @@
                             "segment": {
                               "type": "string",
                               "description": "The segment the headline figures come from.",
-                              "enum": ["spot", "linear_perp", "inverse_perp"],
-                              "example": "linear_perp"
+                              "enum": ["spot", "usd_perp", "coin_perp"],
+                              "example": "usd_perp"
                             },
                             "taker_fee_bps": {
                               "type": "number",
@@ -22373,7 +22373,7 @@
                             }
                           }
                         },
-                        "inverse_perp": {
+                        "coin_perp": {
                           "type": "object",
                           "nullable": true,
                           "description": "COIN perp fees, or `null`.",
@@ -22392,7 +22392,7 @@
                             }
                           }
                         },
-                        "linear_perp": {
+                        "usd_perp": {
                           "type": "object",
                           "nullable": true,
                           "description": "USD perp fees, or `null`.",
@@ -22527,27 +22527,27 @@
                             "type": "string",
                             "enum": [
                               "spot_volume",
-                              "linear_perp_volume",
-                              "inverse_perp_volume",
-                              "linear_perp_oi",
-                              "inverse_perp_oi",
-                              "linear_perp_oi_delta",
-                              "inverse_perp_oi_delta",
+                              "usd_perp_volume",
+                              "coin_perp_volume",
+                              "usd_perp_oi",
+                              "coin_perp_oi",
+                              "usd_perp_oi_delta",
+                              "coin_perp_oi_delta",
                               "spot_depth_2pct",
-                              "linear_perp_depth_2pct",
-                              "inverse_perp_depth_2pct",
+                              "usd_perp_depth_2pct",
+                              "coin_perp_depth_2pct",
                               "spot_normalized_volume",
-                              "linear_perp_normalized_volume",
-                              "inverse_perp_normalized_volume",
+                              "usd_perp_normalized_volume",
+                              "coin_perp_normalized_volume",
                               "spot_active_liquidity",
-                              "linear_perp_active_liquidity",
-                              "inverse_perp_active_liquidity",
+                              "usd_perp_active_liquidity",
+                              "coin_perp_active_liquidity",
                               "spot_reported_volume",
-                              "linear_perp_reported_volume",
-                              "inverse_perp_reported_volume",
+                              "usd_perp_reported_volume",
+                              "coin_perp_reported_volume",
                               "spot_market_count",
-                              "linear_perp_market_count",
-                              "inverse_perp_market_count"
+                              "usd_perp_market_count",
+                              "coin_perp_market_count"
                             ]
                           }
                         },
@@ -22597,7 +22597,7 @@
                     },
                     "liquidity": {
                       "type": "object",
-                      "description": "Per segment, whose order book the exchange trades on. `null` for a segment the exchange does not have. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Per segment, whose order book the exchange trades on. `null` for a segment the exchange does not have. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "nullable": true,
@@ -22635,7 +22635,7 @@
                     },
                     "nvol": {
                       "type": "object",
-                      "description": "Normalized volume per segment: the 24 hour volume, capped by what the order book could support. `null` for a segment without it. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Normalized volume per segment: the 24 hour volume, capped by what the order book could support. `null` for a segment without it. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "nullable": true,
@@ -22774,7 +22774,7 @@
                           "properties": {
                             "segments": {
                               "type": "object",
-                              "description": "The same per segment. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                              "description": "The same per segment. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                               "additionalProperties": {
                                 "type": "object",
                                 "properties": {
@@ -22858,7 +22858,7 @@
                         },
                         "segments": {
                           "type": "object",
-                          "description": "Position within each segment the exchange has, 1 is best. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                          "description": "Position within each segment the exchange has, 1 is best. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                           "additionalProperties": {
                             "type": "integer",
                             "example": 1
@@ -23025,7 +23025,7 @@
                     },
                     "segments": {
                       "type": "object",
-                      "description": "Current figures per segment. USD perps (`linear_perp`) are margined and settled in a quote asset such as USDT. COIN perps (`inverse_perp`) are margined and settled in the underlying coin. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Current figures per segment. USD perps (`usd_perp`) are margined and settled in a quote asset such as USDT. COIN perps (`coin_perp`) are margined and settled in the underlying coin. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
@@ -23176,13 +23176,13 @@
                           "description": "Distinct base assets across all segments.",
                           "example": 956
                         },
-                        "inverse_perp_volume_24h": {
+                        "coin_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
                           "description": "COIN perp volume over the last 24 hours, USD.",
                           "example": 547144532.0371876
                         },
-                        "linear_perp_volume_24h": {
+                        "usd_perp_volume_24h": {
                           "type": "number",
                           "nullable": true,
                           "description": "USD perp volume over the last 24 hours, USD.",
@@ -23255,7 +23255,7 @@
                   "properties": {
                     "capabilities": {
                       "type": "object",
-                      "description": "Per segment, which feeds are collected for the exchange. A capability says the feed exists, not that its latest value is above zero. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Per segment, which feeds are collected for the exchange. A capability says the feed exists, not that its latest value is above zero. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
@@ -23292,7 +23292,7 @@
                             "type": "string",
                             "nullable": true,
                             "description": "Path of the market's daily history, relative to `/exchanges/`: request `/exchanges/{history}`. `null` until the market has a closed day on record.",
-                            "example": "v1/exchange/binance/linear_perp/1000000bobusdt"
+                            "example": "v1/exchange/binance/usd_perp/1000000bobusdt"
                           },
                           "listed_ts": {
                             "type": "integer",
@@ -23318,8 +23318,8 @@
                           "segment": {
                             "type": "string",
                             "description": "Segment the market belonged to.",
-                            "enum": ["spot", "linear_perp", "inverse_perp"],
-                            "example": "linear_perp"
+                            "enum": ["spot", "usd_perp", "coin_perp"],
+                            "example": "usd_perp"
                           },
                           "symbol": {
                             "type": "string",
@@ -23374,7 +23374,7 @@
                     },
                     "liquidity": {
                       "type": "object",
-                      "description": "Per segment, whose order book the exchange trades on. `null` for a segment the exchange does not have. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Per segment, whose order book the exchange trades on. `null` for a segment the exchange does not have. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "nullable": true,
@@ -23417,7 +23417,7 @@
                     },
                     "nvol": {
                       "type": "object",
-                      "description": "Normalized volume per segment: the 24 hour volume, capped by what the order book could support. `null` for a segment without it. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Normalized volume per segment: the 24 hour volume, capped by what the order book could support. `null` for a segment without it. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "nullable": true,
@@ -23463,7 +23463,7 @@
                     },
                     "segments": {
                       "type": "object",
-                      "description": "Per segment: its totals and every active market. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Per segment: its totals and every active market. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
@@ -23714,7 +23714,7 @@
                                   "type": "string",
                                   "nullable": true,
                                   "description": "Path of the market's daily history, relative to `/exchanges/`: request `/exchanges/{history}`. `null` until the market has a closed day on record.",
-                                  "example": "v1/exchange/binance/linear_perp/btcusdt"
+                                  "example": "v1/exchange/binance/usd_perp/btcusdt"
                                 },
                                 "index_price": {
                                   "type": "number",
@@ -23992,7 +23992,7 @@
                     },
                     "retired": {
                       "type": "object",
-                      "description": "Segments the exchange has closed, each with the last UTC day it traded. Present only when the exchange closed one. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`. A segment the exchange does not have is absent or `null`.",
+                      "description": "Segments the exchange has closed, each with the last UTC day it traded. Present only when the exchange closed one. Keyed by segment: `spot`, `usd_perp`, `coin_perp`. A segment the exchange does not have is absent or `null`.",
                       "additionalProperties": {
                         "type": "string",
                         "example": "2026-10-01"
@@ -24036,8 +24036,8 @@
             "description": "Segment of the market.",
             "schema": {
               "type": "string",
-              "enum": ["spot", "linear_perp", "inverse_perp"],
-              "example": "linear_perp"
+              "enum": ["spot", "usd_perp", "coin_perp"],
+              "example": "usd_perp"
             }
           },
           {
@@ -24134,8 +24134,8 @@
                     "segment": {
                       "type": "string",
                       "description": "Segment of the market.",
-                      "enum": ["spot", "linear_perp", "inverse_perp"],
-                      "example": "linear_perp"
+                      "enum": ["spot", "usd_perp", "coin_perp"],
+                      "example": "usd_perp"
                     },
                     "series": {
                       "type": "array",
@@ -24231,7 +24231,7 @@
                                 "properties": {
                                   "cex": {
                                     "type": "object",
-                                    "description": "Centralized exchanges. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`.",
+                                    "description": "Centralized exchanges. Keyed by segment: `spot`, `usd_perp`, `coin_perp`.",
                                     "additionalProperties": {
                                       "type": "object",
                                       "properties": {
@@ -24257,7 +24257,7 @@
                                   },
                                   "dex": {
                                     "type": "object",
-                                    "description": "Decentralized exchanges. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`.",
+                                    "description": "Decentralized exchanges. Keyed by segment: `spot`, `usd_perp`, `coin_perp`.",
                                     "additionalProperties": {
                                       "type": "object",
                                       "properties": {
@@ -24303,7 +24303,7 @@
                                 },
                                 "segments": {
                                   "type": "array",
-                                  "description": "Segments the exchange lists the token in: `spot`, `linear_perp`, `inverse_perp`.",
+                                  "description": "Segments the exchange lists the token in: `spot`, `usd_perp`, `coin_perp`.",
                                   "items": {
                                     "type": "string",
                                     "example": "spot"
@@ -24365,7 +24365,7 @@
                   "properties": {
                     "cex": {
                       "type": "object",
-                      "description": "Markets of the token on centralized exchanges. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`.",
+                      "description": "Markets of the token on centralized exchanges. Keyed by segment: `spot`, `usd_perp`, `coin_perp`.",
                       "additionalProperties": {
                         "type": "array",
                         "items": {
@@ -24560,7 +24560,7 @@
                               "type": "string",
                               "nullable": true,
                               "description": "Path of the market's daily history, relative to `/exchanges/`: request `/exchanges/{history}`. `null` until the market has a closed day on record.",
-                              "example": "v1/exchange/binance/linear_perp/btcusdt"
+                              "example": "v1/exchange/binance/usd_perp/btcusdt"
                             },
                             "index_price": {
                               "type": "number",
@@ -24850,7 +24850,7 @@
                     },
                     "segments": {
                       "type": "object",
-                      "description": "Per segment, the token's figures across all exchanges. Empty when the token's markets trade under more than one ticker (for example `PEPE` and `1000PEPE`), because their prices are not comparable: read `totals` then. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`.",
+                      "description": "Per segment, the token's figures across all exchanges. Empty when the token's markets trade under more than one ticker (for example `PEPE` and `1000PEPE`), because their prices are not comparable: read `totals` then. Keyed by segment: `spot`, `usd_perp`, `coin_perp`.",
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
@@ -24952,7 +24952,7 @@
                       "properties": {
                         "cex": {
                           "type": "object",
-                          "description": "Centralized exchanges. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`.",
+                          "description": "Centralized exchanges. Keyed by segment: `spot`, `usd_perp`, `coin_perp`.",
                           "additionalProperties": {
                             "type": "object",
                             "properties": {
@@ -24978,7 +24978,7 @@
                         },
                         "dex": {
                           "type": "object",
-                          "description": "Decentralized exchanges. Keyed by segment: `spot`, `linear_perp`, `inverse_perp`.",
+                          "description": "Decentralized exchanges. Keyed by segment: `spot`, `usd_perp`, `coin_perp`.",
                           "additionalProperties": {
                             "type": "object",
                             "properties": {
@@ -25090,21 +25090,21 @@
                     },
                     "key": {
                       "type": "array",
-                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `<group>_<segment>_volume` is the daily volume in USD on centralized (`cex`) or decentralized (`dex`) exchanges, `<segment>_oi` the open interest in USD on both, `<segment>_markets` the number of markets active that day; the `linear_perp` columns are USD perps and the `inverse_perp` columns COIN perps. Delisted markets are included and a shared order book is counted once. `price_usd` is the price of the token in USD at the end of the day: the median daily close of its spot markets, taken from the higher-ranked exchanges when any of them traded the token that day. It is `null` on a day no spot market of the token traded.",
+                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `<group>_<segment>_volume` is the daily volume in USD on centralized (`cex`) or decentralized (`dex`) exchanges, `<segment>_oi` the open interest in USD on both, `<segment>_markets` the number of markets active that day. Delisted markets are included and a shared order book is counted once. `price_usd` is the price of the token in USD at the end of the day: the median daily close of its spot markets, taken from the higher-ranked exchanges when any of them traded the token that day. It is `null` on a day no spot market of the token traded.",
                       "items": {
                         "type": "string",
                         "enum": [
                           "cex_spot_volume",
                           "dex_spot_volume",
-                          "cex_linear_perp_volume",
-                          "dex_linear_perp_volume",
-                          "cex_inverse_perp_volume",
-                          "dex_inverse_perp_volume",
-                          "linear_perp_oi",
-                          "inverse_perp_oi",
+                          "cex_usd_perp_volume",
+                          "dex_usd_perp_volume",
+                          "cex_coin_perp_volume",
+                          "dex_coin_perp_volume",
+                          "usd_perp_oi",
+                          "coin_perp_oi",
                           "spot_markets",
-                          "linear_perp_markets",
-                          "inverse_perp_markets",
+                          "usd_perp_markets",
+                          "coin_perp_markets",
                           "price_usd"
                         ]
                       }

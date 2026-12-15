@@ -1173,7 +1173,7 @@ Get the daily history of one market
 
 **Parameters:**
   - `slug` (path, string, required) — Exchange id, the `slug` of an entry of `GET /exchanges/v1/list`. Example: `binance`
-  - `segment` (path, string, required) — Segment of the market. (one of: spot, linear_perp, inverse_perp) Example: `linear_perp`
+  - `segment` (path, string, required) — Segment of the market. (one of: spot, usd_perp, coin_perp) Example: `usd_perp`
   - `pair` (path, string, required) — Market name as it appears at the end of the `history` path of the market. Example: `btcusdt`
 Returns: {base, days, freshness, key, last_updated, market_id, pair_id, quote, segment, series, slug, symbol}
 **Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.
