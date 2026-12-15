@@ -23561,8 +23561,8 @@
                                 },
                                 "contract_type": {
                                   "type": "string",
-                                  "description": "`linear` for a USD perp, `inverse` for a COIN perp, empty for spot.",
-                                  "example": "linear"
+                                  "description": "`usd` for a USD perp, `coin` for a COIN perp, empty for spot.",
+                                  "example": "usd"
                                 },
                                 "depth_ask_max_dist": {
                                   "type": "number",
@@ -24407,8 +24407,8 @@
                             },
                             "contract_type": {
                               "type": "string",
-                              "description": "`linear` for a USD perp, `inverse` for a COIN perp, empty for spot.",
-                              "example": "linear"
+                              "description": "`usd` for a USD perp, `coin` for a COIN perp, empty for spot.",
+                              "example": "usd"
                             },
                             "depth_ask_max_dist": {
                               "type": "number",
