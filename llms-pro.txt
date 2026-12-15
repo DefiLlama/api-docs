@@ -1133,3 +1133,69 @@ Returns: array of {timestamp}
 - **Stale asset:** it keeps its last value for up to 30 days, then leaves the sum.
 - **No smoothing:** stored values are shown as they are.
 - **Start:** a chain's column begins once any of its three metrics is above 0.
+
+---
+
+## Exchanges
+
+### GET /exchanges/v1/list
+**Base URL:** `https://pro-api.llama.fi`
+List all exchanges with their current volume, open interest, depth, fees, reserves and rank
+Returns: {depth_bands, freshness, last_updated, totals, venues}
+
+### GET /exchanges/v1/history
+**Base URL:** `https://pro-api.llama.fi`
+Get the daily history of volume, open interest and active liquidity across all exchanges
+Returns: {days, key, last_updated, series}
+**Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.
+
+### GET /exchanges/v1/exchange/{slug}/summary
+**Base URL:** `https://pro-api.llama.fi`
+Get the current summary and full daily history of one exchange
+
+**Parameters:**
+  - `slug` (path, string, required) — Exchange id, the `slug` of an entry of `GET /exchanges/v1/list`. Example: `binance`
+Returns: {capabilities, defillama, depth_bands, display_name, execution, fees, freshness, history, last_updated, links, liquidity, nvol, parent_entity, rank, related_entities, reserves, scope, secondary, segments, slug, totals, tracked, type}
+**Response:** the history sits under `history` and is columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.
+
+### GET /exchanges/v1/exchange/{slug}/markets
+**Base URL:** `https://pro-api.llama.fi`
+List every market of one exchange with price, volume, open interest, funding and depth
+
+**Parameters:**
+  - `slug` (path, string, required) — Exchange id, the `slug` of an entry of `GET /exchanges/v1/list`. Example: `binance`
+Returns: {capabilities, delisted, depth_bands, freshness, last_updated, liquidity, nvol, segments, slug, type, retired}
+**Response:** markets sit under `segments.<segment>.pairs`. Each one carries `history`, the path of its daily history: request `/exchanges/{history}`.
+
+### GET /exchanges/v1/exchange/{slug}/{segment}/{pair}
+**Base URL:** `https://pro-api.llama.fi`
+Get the daily history of one market
+
+**Parameters:**
+  - `slug` (path, string, required) — Exchange id, the `slug` of an entry of `GET /exchanges/v1/list`. Example: `binance`
+  - `segment` (path, string, required) — Segment of the market. (one of: spot, usd_perp, coin_perp) Example: `usd_perp`
+  - `pair` (path, string, required) — Market name as it appears at the end of the `history` path of the market. Example: `btcusdt`
+Returns: {base, days, freshness, key, last_updated, market_id, pair_id, quote, segment, series, slug, symbol}
+**Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.
+
+### GET /exchanges/v1/tokens
+**Base URL:** `https://pro-api.llama.fi`
+List all tokens with their volume and open interest across exchanges and where they trade
+Returns: {last_updated, tokens}
+
+### GET /exchanges/v1/token/{id}/markets
+**Base URL:** `https://pro-api.llama.fi`
+List every market of one token across all exchanges
+
+**Parameters:**
+  - `id` (path, string, required) — CoinGecko id of the token, the `coingecko_id` of an entry of `GET /exchanges/v1/tokens`. Lower case. Example: `bitcoin`
+Returns: {cex, coingecko_id, depth_bands, dex, exchange_count, last_updated, market_count, name, segments, symbol, tags, total_oi_usd, total_volume_24h, totals}
+
+### GET /exchanges/v1/token/{id}/history
+**Base URL:** `https://pro-api.llama.fi`
+Get the daily history of volume, open interest, market count and price of one token across all exchanges
+
+**Parameters:**
+  - `id` (path, string, required) — CoinGecko id of the token, the `coingecko_id` of an entry of `GET /exchanges/v1/tokens`. Lower case. Example: `bitcoin`
+Returns: {coingecko_id, days, freshness, key, last_updated, name, series, symbol}
+**Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.
