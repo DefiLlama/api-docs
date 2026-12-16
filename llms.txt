@@ -26,7 +26,7 @@ The Free API and Pro API are entirely separate services.
 | Base URL | https://api.llama.fi for most endpoints, see the host of each group below | https://pro-api.llama.fi |
 | Auth Required | No | Yes ($300/mo), `x-api-key` header |
 | Rate Limit | Standard | Higher |
-| Endpoints | 31 | 108 exclusive + 31 free with prefix |
+| Endpoints | 31 | 110 exclusive + 31 free with prefix |
 
 ## Free-to-Pro Path Mapping
 
@@ -111,6 +111,7 @@ Requires API key in the `x-api-key` header. Base URL: `https://pro-api.llama.fi`
 - **Pre-IPO**: `/pre-ipo/v1/companies-list`, `/pre-ipo/v1/valuations`, `/pre-ipo/v1/raises`, `/pre-ipo/v1/summary`, `/pre-ipo/v1/integrations`
 - **Real World Assets**: `/rwa/current`, `/rwa/stats`, `/rwa/list`, `/rwa/chain/{chain}`, `/rwa/chart/chain/{chain}`, `/rwa/chart/chain-breakdown`
 - **Exchanges**: `/exchanges/v1/list`, `/exchanges/v1/history`, `/exchanges/v1/exchange/{slug}/summary`, `/exchanges/v1/exchange/{slug}/markets`, `/exchanges/v1/exchange/{slug}/{segment}/{pair}`, `/exchanges/v1/tokens`, `/exchanges/v1/token/{id}/markets`, `/exchanges/v1/token/{id}/history`
+- **Quantum Readiness**: `/api/quantum-readiness/metadata`, `/api/quantum-readiness/bitcoin/exposed-keys`
 
 ## Optional
 

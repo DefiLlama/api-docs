@@ -126,6 +126,10 @@
       "description": "Market data for centralized and decentralized exchanges: volume, open interest, order book depth, normalized volume, fees, reserves, execution quality and a quality rank, per exchange, per market and per token.\n\nEvery figure is split into three segments: `spot`, USD perps (`usd_perp`: perpetuals margined and settled in a quote asset such as USDT) and COIN perps (`coin_perp`: perpetuals margined and settled in the underlying coin). The two kinds of perpetual are never added into one figure.\n\nA missing observation is `null`, never zero. An order book shared by two exchanges is counted once in every total."
     },
     {
+      "name": "Quantum Readiness",
+      "description": "Post-quantum readiness of major chains, and Bitcoin supply with exposed public keys."
+    },
+    {
       "name": "active users",
       "description": "Data about active users on our chains and protocols dashboards"
     }
@@ -25147,6 +25151,616 @@
           },
           "404": {
             "description": "Unknown token, or a token without history. Answered as `{\"error\":\"Not found\"}`."
+          }
+        }
+      }
+    },
+    "/api/quantum-readiness/metadata": {
+      "get": {
+        "tags": ["Quantum Readiness"],
+        "x-api-plan-only": true,
+        "summary": "Get the post-quantum readiness of each chain",
+        "description": "One record per chain.",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "chain": {
+                        "type": "string",
+                        "description": "DefiLlama chain key.",
+                        "example": "bitcoin"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Chain name.",
+                        "example": "Bitcoin"
+                      },
+                      "transactionSignatures": {
+                        "type": "object",
+                        "description": "Signatures for user transactions.",
+                        "properties": {
+                          "curves": {
+                            "type": "array",
+                            "description": "Elliptic curves.",
+                            "items": {
+                              "type": "string",
+                              "example": "secp256k1"
+                            }
+                          },
+                          "schemes": {
+                            "type": "array",
+                            "description": "Signature schemes.",
+                            "items": {
+                              "type": "string",
+                              "example": "ECDSA"
+                            }
+                          },
+                          "detail": {
+                            "type": "string",
+                            "description": "Explanation."
+                          },
+                          "sources": {
+                            "type": "array",
+                            "description": "Sources.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "description": "URL.",
+                                  "example": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "description": "Title.",
+                                  "example": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "keyExposure": {
+                        "type": "object",
+                        "description": "When the public key becomes visible onchain.",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "description": "`always`, `after_spend` (at the first outgoing transaction) or `by_address_type` (see `addressTypes`).",
+                            "enum": ["always", "after_spend", "by_address_type"]
+                          },
+                          "addressTypes": {
+                            "type": "array",
+                            "description": "Present when `level` is `by_address_type`.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "description": "Address type.",
+                                  "example": "Taproot"
+                                },
+                                "level": {
+                                  "type": "string",
+                                  "description": "When this type's key becomes visible.",
+                                  "enum": ["always", "after_spend"]
+                                },
+                                "optIn": {
+                                  "type": "boolean",
+                                  "description": "Whether users must choose this type."
+                                }
+                              }
+                            }
+                          },
+                          "value": {
+                            "type": "string",
+                            "description": "Short summary."
+                          },
+                          "detail": {
+                            "type": "string",
+                            "description": "Explanation."
+                          },
+                          "sources": {
+                            "type": "array",
+                            "description": "Sources.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "description": "URL.",
+                                  "example": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "description": "Title.",
+                                  "example": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "keyRotation": {
+                        "type": "object",
+                        "description": "Whether an account can change its key without moving funds.",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "description": "`yes`, `partial` or `no`.",
+                            "enum": ["yes", "partial", "no"]
+                          },
+                          "value": {
+                            "type": "string",
+                            "description": "Short summary.",
+                            "example": "Changing keys means moving funds to a new address."
+                          }
+                        }
+                      },
+                      "plan": {
+                        "type": "object",
+                        "description": "Post-quantum signature plan.",
+                        "properties": {
+                          "stage": {
+                            "type": "string",
+                            "description": "`none`, `research`, `proposal`, `testnet`, `mainnet_optional` (users can opt in) or `mainnet_default`.",
+                            "enum": ["none", "research", "proposal", "testnet", "mainnet_optional", "mainnet_default"]
+                          },
+                          "schemes": {
+                            "type": "array",
+                            "description": "Post-quantum schemes chosen or proposed.",
+                            "items": {
+                              "type": "string",
+                              "example": "ML-DSA"
+                            }
+                          },
+                          "families": {
+                            "type": "array",
+                            "description": "`lattice` or `hash`.",
+                            "items": {
+                              "type": "string",
+                              "enum": ["lattice", "hash"]
+                            }
+                          },
+                          "value": {
+                            "type": "string",
+                            "description": "Short summary."
+                          },
+                          "detail": {
+                            "type": "string",
+                            "description": "Explanation."
+                          },
+                          "sources": {
+                            "type": "array",
+                            "description": "Sources.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "description": "URL.",
+                                  "example": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "description": "Title.",
+                                  "example": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                                }
+                              }
+                            }
+                          },
+                          "optIn": {
+                            "type": "object",
+                            "description": "When users can opt in on mainnet.",
+                            "properties": {
+                              "status": {
+                                "type": "string",
+                                "description": "`live`, `dated` (official target) or `none`.",
+                                "enum": ["live", "dated", "none"]
+                              },
+                              "target": {
+                                "type": "string",
+                                "description": "Target date, when `dated`.",
+                                "nullable": true,
+                                "example": "Q1 2027"
+                              },
+                              "targetEnds": {
+                                "type": "string",
+                                "description": "Last day of `target` (`YYYY-MM-DD`).",
+                                "nullable": true,
+                                "example": "2027-03-31"
+                              },
+                              "since": {
+                                "type": "string",
+                                "description": "Go-live date, when `live` and known.",
+                                "nullable": true,
+                                "example": "Jul 2026"
+                              },
+                              "value": {
+                                "type": "string",
+                                "description": "Short summary."
+                              },
+                              "detail": {
+                                "type": "string",
+                                "description": "Explanation."
+                              },
+                              "sources": {
+                                "type": "array",
+                                "description": "Sources.",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": {
+                                      "type": "string",
+                                      "description": "URL.",
+                                      "example": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+                                    },
+                                    "title": {
+                                      "type": "string",
+                                      "description": "Title.",
+                                      "example": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                                    }
+                                  }
+                                }
+                              },
+                              "steps": {
+                                "type": "array",
+                                "description": "Milestones, done first.",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "when": {
+                                      "type": "string",
+                                      "description": "Date done, or target date.",
+                                      "nullable": true,
+                                      "example": "Jan 2027"
+                                    },
+                                    "what": {
+                                      "type": "string",
+                                      "description": "Milestone.",
+                                      "example": "Draft proposals for a post-quantum signature scheme and output type published"
+                                    },
+                                    "done": {
+                                      "type": "boolean",
+                                      "description": "Whether it has happened."
+                                    },
+                                    "ends": {
+                                      "type": "string",
+                                      "description": "Last day of `when` (`YYYY-MM-DD`).",
+                                      "nullable": true,
+                                      "example": "2027-01-31"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "usableToday": {
+                        "type": "object",
+                        "description": "What users can use on mainnet today.",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "description": "`native`, `workaround` (audited contract or vault), `theoretical` (testnet or unaudited code) or `none`.",
+                            "enum": ["native", "workaround", "theoretical", "none"]
+                          },
+                          "value": {
+                            "type": "string",
+                            "description": "Short summary."
+                          },
+                          "detail": {
+                            "type": "string",
+                            "description": "Explanation."
+                          },
+                          "sources": {
+                            "type": "array",
+                            "description": "Sources.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "description": "URL.",
+                                  "example": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "description": "Title.",
+                                  "example": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "consensus": {
+                        "type": "object",
+                        "properties": {
+                          "signatures": {
+                            "type": "object",
+                            "nullable": true,
+                            "properties": {
+                              "curves": {
+                                "type": "array",
+                                "description": "Elliptic curves.",
+                                "items": {
+                                  "type": "string",
+                                  "example": "secp256k1"
+                                }
+                              },
+                              "schemes": {
+                                "type": "array",
+                                "description": "Signature schemes.",
+                                "items": {
+                                  "type": "string",
+                                  "example": "ECDSA"
+                                }
+                              },
+                              "detail": {
+                                "type": "string",
+                                "description": "Explanation."
+                              },
+                              "sources": {
+                                "type": "array",
+                                "description": "Sources.",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": {
+                                      "type": "string",
+                                      "description": "URL.",
+                                      "example": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+                                    },
+                                    "title": {
+                                      "type": "string",
+                                      "description": "Title.",
+                                      "example": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "description": "Signatures for blocks and votes (the sequencer on layer-2s). `null` on proof-of-work chains."
+                          }
+                        },
+                        "description": "Consensus side of the chain."
+                      },
+                      "parent": {
+                        "type": "string",
+                        "description": "`ethereum` for layer-2s that use Ethereum's keys.",
+                        "nullable": true,
+                        "example": "ethereum"
+                      },
+                      "bridge": {
+                        "type": "object",
+                        "description": "Bridge risk, for layer-2s with a `parent`.",
+                        "nullable": true,
+                        "properties": {
+                          "value": {
+                            "type": "string",
+                            "description": "Short summary."
+                          },
+                          "detail": {
+                            "type": "string",
+                            "description": "Explanation."
+                          },
+                          "sources": {
+                            "type": "array",
+                            "description": "Sources.",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "description": "URL.",
+                                  "example": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "description": "Title.",
+                                  "example": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "chain": "bitcoin",
+                    "name": "Bitcoin",
+                    "transactionSignatures": {
+                      "curves": ["secp256k1"],
+                      "schemes": ["ECDSA", "Schnorr"],
+                      "detail": "ECDSA signs legacy (P2PKH/P2SH) and SegWit v0 (P2WPKH/P2WSH) spends; BIP-340 Schnorr signs Taproot (SegWit v1) key-path and tapscript spends since the November 2021 Taproot soft fork.",
+                      "sources": [
+                        {
+                          "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+                          "title": "BIP-340: Schnorr Signatures for secp256k1"
+                        }
+                      ]
+                    },
+                    "keyExposure": {
+                      "level": "by_address_type",
+                      "addressTypes": [
+                        {
+                          "name": "Hashed",
+                          "level": "after_spend",
+                          "optIn": false
+                        },
+                        {
+                          "name": "Taproot",
+                          "level": "always",
+                          "optIn": false
+                        },
+                        {
+                          "name": "P2PK",
+                          "level": "always",
+                          "optIn": false
+                        }
+                      ],
+                      "value": "Most addresses are a hash of the key, which shows when the coins are first spent. P2PK and Taproot outputs show the key from the start.",
+                      "detail": "P2PKH and P2WPKH addresses are a HASH160 of the public key, which appears onchain only when the output is spent. P2PK outputs, bare multisig (P2MS) and Taproot (P2TR) addresses put the key itself onchain from the moment they receive funds. Changing keys means moving funds to a new address.",
+                      "sources": [
+                        {
+                          "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+                          "title": "BIP-341: Taproot (output key in scriptPubKey)"
+                        }
+                      ]
+                    },
+                    "keyRotation": {
+                      "level": "no",
+                      "value": "Changing keys means moving funds to a new address."
+                    },
+                    "plan": {
+                      "stage": "proposal",
+                      "schemes": ["ML-DSA", "SLH-DSA", "SHRINCS"],
+                      "families": ["lattice", "hash"],
+                      "value": "BIP-360 and BIP-361 drafted, not live",
+                      "detail": "Two draft BIPs cover the migration, neither with an activation mechanism. BIP-360 (P2MR) adds an output type with no key-path spend. BIP-361 would phase out legacy signatures, leaving coins that never move locked unless a proof of seed ownership is later allowed; P2PK coins have no known rescue. No post-quantum signature BIP is merged yet; proposals include SHRINCS (a SHA-256 hash-based scheme), an open ML-DSA-65 draft for P2MR, and an SLH-DSA verifier in the draft RegScript P2MR leaf.",
+                      "sources": [
+                        {
+                          "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki",
+                          "title": "BIP-360: Pay-to-Merkle-Root (P2MR), Draft v0.12.1"
+                        }
+                      ],
+                      "optIn": {
+                        "status": "none",
+                        "target": null,
+                        "targetEnds": null,
+                        "since": null,
+                        "value": "Draft proposals, no activation date",
+                        "detail": "Bitcoin Core contributors, as individuals, intend to draft proposals for a post-quantum signature scheme and at least one new output type by the end of January 2027. Adoption depends on Bitcoin's users; nothing has an activation date.",
+                        "steps": [
+                          {
+                            "when": "Feb 11, 2026",
+                            "what": "Pay-to-Merkle-Root output type (BIP-360) merged as a draft",
+                            "done": true,
+                            "ends": "2026-02-11"
+                          },
+                          {
+                            "when": "Dec 7, 2026",
+                            "what": "Output type and SHRINCS signature design published",
+                            "done": true,
+                            "ends": "2026-12-07"
+                          },
+                          {
+                            "when": "Dec 10, 2026",
+                            "what": "SHRINCS signature scheme proposed as a draft BIP",
+                            "done": true,
+                            "ends": "2026-12-10"
+                          },
+                          {
+                            "when": "Jan 2027",
+                            "what": "Draft proposals for a post-quantum signature scheme and output type published",
+                            "done": false,
+                            "ends": "2027-01-31"
+                          }
+                        ],
+                        "sources": [
+                          {
+                            "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+                            "title": "Delving Bitcoin: Joint statement on post-quantum signature prioritization (Dec 3, 2026)"
+                          }
+                        ]
+                      }
+                    },
+                    "usableToday": {
+                      "level": "theoretical",
+                      "value": "Experimental hash-based script schemes (QSB, Fireblocks PQB) work without a soft fork, but are unaudited research code.",
+                      "detail": "No standard output type on mainnet requires a post-quantum signature, and Lamport or Winternitz script checks need OP_CAT (BIP-347), which is not active. Without new opcodes, ColliderScript (2024) required about 2^86 hash queries per spend (roughly 33 hours of Bitcoin's hashpower), while 2026 research implementations (StarkWare's QSB and Fireblocks' PQB) cut spend grinding to roughly $3 in GPU time using non-standard transaction relays; all are unaudited research prototypes not intended for holding real funds.",
+                      "sources": [
+                        {
+                          "url": "https://github.com/fireblocks-labs/pqb",
+                          "title": "fireblocks-labs/pqb: Post-quantum Bitcoin transactions under today's consensus rules"
+                        }
+                      ]
+                    },
+                    "consensus": {
+                      "signatures": null
+                    },
+                    "parent": null,
+                    "bridge": null
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/quantum-readiness/bitcoin/exposed-keys": {
+      "get": {
+        "tags": ["Quantum Readiness"],
+        "x-api-plan-only": true,
+        "summary": "Get Bitcoin's daily supply by public-key exposure",
+        "description": "Exposed supply = `reusedBtc + p2pkBtc + taprootBtc + otherBtc`.",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "date": {
+                        "type": "integer",
+                        "description": "UTC day, Unix seconds.",
+                        "example": 1797206400
+                      },
+                      "supplyBtc": {
+                        "type": "integer",
+                        "description": "Total supply.",
+                        "example": 20125551
+                      },
+                      "reusedBtc": {
+                        "type": "integer",
+                        "description": "On addresses that have spent before.",
+                        "example": 4478961
+                      },
+                      "p2pkBtc": {
+                        "type": "integer",
+                        "description": "In P2PK outputs.",
+                        "example": 1694369
+                      },
+                      "taprootBtc": {
+                        "type": "integer",
+                        "description": "In Taproot outputs.",
+                        "example": 170226
+                      },
+                      "otherBtc": {
+                        "type": "integer",
+                        "description": "In other outputs, such as bare multisig.",
+                        "example": 2682
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "date": 1797292800,
+                    "supplyBtc": 20125979,
+                    "reusedBtc": 4437692,
+                    "p2pkBtc": 1694369,
+                    "taprootBtc": 169086,
+                    "otherBtc": 2678
+                  }
+                ]
+              }
+            }
           }
         }
       }
