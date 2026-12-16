@@ -1199,3 +1199,17 @@ Get the daily history of volume, open interest, market count and price of one to
   - `id` (path, string, required) — CoinGecko id of the token, the `coingecko_id` of an entry of `GET /exchanges/v1/tokens`. Lower case. Example: `bitcoin`
 Returns: {coingecko_id, days, freshness, key, last_updated, name, series, symbol}
 **Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.
+
+---
+
+## Quantum Readiness
+
+### GET /api/quantum-readiness/metadata
+**Base URL:** `https://pro-api.llama.fi`
+Get the post-quantum readiness of each chain
+Returns: array of {chain, name, transactionSignatures, keyExposure, keyRotation, plan, usableToday, consensus, parent, bridge}
+
+### GET /api/quantum-readiness/bitcoin/exposed-keys
+**Base URL:** `https://pro-api.llama.fi`
+Get Bitcoin's daily supply by public-key exposure
+Returns: array of {date, supplyBtc, reusedBtc, p2pkBtc, taprootBtc, otherBtc}
