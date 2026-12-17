@@ -23796,7 +23796,7 @@
                                       "type": "string",
                                       "nullable": true,
                                       "description": "Which limit set the normalized figure: `depth`, `oi` (open interest, perpetuals), or `null` when normalized equals reported.",
-                                      "enum": ["depth", "oi"],
+                                      "enum": ["depth", "oi", null],
                                       "example": "depth"
                                     },
                                     "category": {
@@ -23808,7 +23808,8 @@
                                         "normal",
                                         "stretched",
                                         "suspicious",
-                                        "wash_dominated"
+                                        "wash_dominated",
+                                        null
                                       ],
                                       "example": "fully_supported"
                                     },
@@ -24642,14 +24643,21 @@
                                   "type": "string",
                                   "nullable": true,
                                   "description": "Which limit set the normalized figure: `depth`, `oi` (open interest, perpetuals), or `null` when normalized equals reported.",
-                                  "enum": ["depth", "oi"],
+                                  "enum": ["depth", "oi", null],
                                   "example": "depth"
                                 },
                                 "category": {
                                   "type": "string",
                                   "nullable": true,
                                   "description": "How the reported volume compares with what the depth supports, from `fully_supported` to `wash_dominated`. `null` when it could not be classified.",
-                                  "enum": ["fully_supported", "normal", "stretched", "suspicious", "wash_dominated"],
+                                  "enum": [
+                                    "fully_supported",
+                                    "normal",
+                                    "stretched",
+                                    "suspicious",
+                                    "wash_dominated",
+                                    null
+                                  ],
                                   "example": "fully_supported"
                                 },
                                 "coverage": {
