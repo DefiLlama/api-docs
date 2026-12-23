@@ -24022,7 +24022,7 @@
         "tags": ["Exchanges"],
         "x-api-plan-only": true,
         "summary": "Get the daily history of one market",
-        "description": "Daily volume, open interest, closing price and funding rate of one market, active or delisted, over its whole life. Updated once a day; the last entry of `days` is the newest closed UTC day.\n\nDo not build this path by hand: take it from the `history` field of a market in `GET /exchanges/v1/exchange/{slug}/markets` or `GET /exchanges/v1/token/{id}/markets`.\n\n**Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.",
+        "description": "Daily volume, open interest, closing price, funding rate, order book depth and execution cost of one market, active or delisted, over its whole life. Updated once a day; the last entry of `days` is the newest closed UTC day.\n\nDo not build this path by hand: take it from the `history` field of a market in `GET /exchanges/v1/exchange/{slug}/markets` or `GET /exchanges/v1/token/{id}/markets`.\n\n**Response:** columnar. `days` holds the dates, `key` names the columns and `series` holds one array of values per column: the value of column `key[i]` on day `days[j]` is `series[i][j]`. A missing value is `null`.",
         "parameters": [
           {
             "name": "slug",
@@ -24110,10 +24110,34 @@
                     },
                     "key": {
                       "type": "array",
-                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `volume_usd` daily volume in USD, `oi_usd` open interest in USD (`null` for spot), `close` closing price in the quote asset, `price_usd` closing price in USD, `funding_rate_8h` funding rate normalized to 8 hours (`null` for spot).",
+                      "description": "Name of each column of `series`, in order. Look a column up by name, not by position. Columns: `volume_usd` daily volume in USD, `oi_usd` open interest in USD (`null` for spot), `close` closing price in the quote asset, `price_usd` closing price in USD, `funding_rate_8h` funding rate normalized to 8 hours (`null` for spot), `depth_2pct_bid_usd` and `depth_2pct_ask_usd` resting bids and asks within 2% of the mid price in that day's order book snapshot, in USD (`null` for a market without snapshots), `cost_to_trade_bps` base-tier taker fee plus half the effective spread, `effective_spread_bps` twice the distance between the fill price and the mid price, `predicted_slippage_bps_<size>` what the order book shown just before an order promised at that size, and `realized_slippage_bps_<size>` what orders of about that size paid beyond the mid price, with `<size>` one of `1k`, `10k`, `50k`, `100k`, `250k`, `500k`, `1m` in USD. The cost, spread and slippage columns are in basis points and are the average of that day's hourly measurements, so they differ from the trailing 30 day `execution` figures of the other endpoints. A slippage value is `null` on a day without an order of that size, and all of these columns are `null` for a market whose execution is not measured.",
                       "items": {
                         "type": "string",
-                        "enum": ["volume_usd", "oi_usd", "close", "price_usd", "funding_rate_8h"]
+                        "enum": [
+                          "volume_usd",
+                          "oi_usd",
+                          "close",
+                          "price_usd",
+                          "funding_rate_8h",
+                          "depth_2pct_bid_usd",
+                          "depth_2pct_ask_usd",
+                          "cost_to_trade_bps",
+                          "effective_spread_bps",
+                          "predicted_slippage_bps_1k",
+                          "predicted_slippage_bps_10k",
+                          "predicted_slippage_bps_50k",
+                          "predicted_slippage_bps_100k",
+                          "predicted_slippage_bps_250k",
+                          "predicted_slippage_bps_500k",
+                          "predicted_slippage_bps_1m",
+                          "realized_slippage_bps_1k",
+                          "realized_slippage_bps_10k",
+                          "realized_slippage_bps_50k",
+                          "realized_slippage_bps_100k",
+                          "realized_slippage_bps_250k",
+                          "realized_slippage_bps_500k",
+                          "realized_slippage_bps_1m"
+                        ]
                       }
                     },
                     "last_updated": {
