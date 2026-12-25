@@ -2974,18 +2974,26 @@
                           "total24h": {
                             "type": "number",
                             "nullable": true,
+                            "description": "Open interest at the end of the latest day, in USD. This dimension measures a level rather than a flow, so the value is a balance and not a daily total.",
                             "example": 14304709847
                           },
                           "total7d": {
                             "type": "number",
+                            "description": "Sum of the last 7 daily open interest levels, which is roughly 7 times one day's open interest rather than a weekly figure. `total30d`, `total1y` and `annualized1y` sum 30, 365 and 365 days the same way, and `monthlyAverage1y` is a monthly sum. For an open interest level rather than a sum of levels, use `total24h` or `average1y`.",
                             "example": 93112774041
+                          },
+                          "average1y": {
+                            "type": "number",
+                            "description": "`total1y` divided by 365: the average daily open interest level over the last year."
                           },
                           "change_1d": {
                             "type": "number",
+                            "description": "Percentage change of the open interest level against the previous day's level.",
                             "example": 3.62
                           },
                           "change_7d": {
                             "type": "number",
+                            "description": "Percentage change of the open interest level against the level 7 days ago.",
                             "example": 12.63
                           },
                           "chains": {
