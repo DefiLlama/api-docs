@@ -20388,6 +20388,142 @@
                         "nullable": true,
                         "example": 1.04
                       },
+                      "nativeYield": {
+                        "type": "object",
+                        "description": "The yield of the asset's own pool on `/yields/v2/earn`, in percent a year. Absent when no pool matches the asset. The six fields beside `verified` are the reported yield, from the issuer's price, rate or payouts.",
+                        "properties": {
+                          "poolId": {
+                            "type": "string",
+                            "example": "ad047a62-5c88-4b43-bf42-4e4d0858c53a",
+                            "description": "Id of the pool the reported yield is from. Joins to `id` on `/yields/v2/earn`."
+                          },
+                          "protocol": {
+                            "type": "string",
+                            "example": "plume-vaults",
+                            "description": "Slug of the pool's protocol."
+                          },
+                          "chain": {
+                            "type": "string",
+                            "example": "Plume Mainnet",
+                            "description": "Chain of the pool."
+                          },
+                          "apy": {
+                            "type": "number",
+                            "nullable": true,
+                            "example": 7.19,
+                            "description": "Latest reported yield."
+                          },
+                          "apy7d": {
+                            "type": "number",
+                            "nullable": true,
+                            "example": 7.18,
+                            "description": "Average reported yield over 7 days."
+                          },
+                          "apy30d": {
+                            "type": "number",
+                            "nullable": true,
+                            "example": 7.43,
+                            "description": "Average reported yield over 30 days."
+                          },
+                          "verified": {
+                            "type": "object",
+                            "nullable": true,
+                            "description": "The yield measured from a real holder's exit on chain, as on `/yields/v2/earn/verified`. `null` means no pool of the asset is verified, and a missing key means the verified feed could not be read.",
+                            "properties": {
+                              "poolId": {
+                                "type": "string",
+                                "example": "31aa8e4b-fd5d-595f-9f05-61606eb4d385",
+                                "description": "Id of the measured pool, which can be on another chain than the reported one. A pool read today or yesterday (UTC) comes before an older one, then the larger TVL."
+                              },
+                              "chain": {
+                                "type": "string",
+                                "example": "Ethereum",
+                                "description": "Chain of the measured pool."
+                              },
+                              "apy1d": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 8.49,
+                                "description": "Measured yield over the last day. It can be negative."
+                              },
+                              "apy7d": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 7.48,
+                                "description": "Measured yield over 7 days."
+                              },
+                              "apy30d": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 7.4,
+                                "description": "Measured yield over 30 days."
+                              },
+                              "confidence": {
+                                "type": "string",
+                                "nullable": true,
+                                "enum": ["high", "medium", "low", "conflict", null],
+                                "example": "high",
+                                "description": "How closely independent holders agreed on the redemption rate."
+                              },
+                              "asOf": {
+                                "type": "string",
+                                "example": "2026-12-23T16:49:11.000Z",
+                                "description": "Time the measured windows end at. An old reading is still served, so check this date."
+                              },
+                              "stepAccrual": {
+                                "type": "boolean",
+                                "example": true,
+                                "description": "Present, and `true`, only on a pool whose rate moves in steps. `asOf` is then the time of the last rate change."
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "statedRate": {
+                        "type": "object",
+                        "description": "The yearly coupon or rent the issuer states in the asset's terms, which nothing on chain has measured. Absent when the asset has none.",
+                        "properties": {
+                          "percent": {
+                            "type": "number",
+                            "example": 12.5,
+                            "description": "Yearly rate in percent."
+                          },
+                          "basis": {
+                            "type": "string",
+                            "enum": ["promised", "targeted"],
+                            "example": "promised",
+                            "description": "`promised` when the terms commit to the rate, `targeted` when they only aim for it."
+                          },
+                          "currency": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "USD",
+                            "description": "Code of the currency the rate is earned in."
+                          },
+                          "terms": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "107.5% of CDI",
+                            "description": "The issuer's wording of a floating rate or a range. `null` when there is none."
+                          },
+                          "maturity": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "2028-06-15",
+                            "description": "Date the asset matures. `null` when none is stated."
+                          },
+                          "source": {
+                            "type": "string",
+                            "example": "https://app.lend.xyz/operation/vouziers-commercial-units",
+                            "description": "The issuer's page or file that states the rate."
+                          },
+                          "asOf": {
+                            "type": "string",
+                            "example": "2026-12-23",
+                            "description": "Day the source was read."
+                          }
+                        }
+                      },
                       "activeAumData": {
                         "type": "boolean",
                         "example": true
@@ -20833,6 +20969,142 @@
                             "type": "number",
                             "nullable": true,
                             "example": 1.04
+                          },
+                          "nativeYield": {
+                            "type": "object",
+                            "description": "The yield of the asset's own pool on `/yields/v2/earn`, in percent a year. Absent when no pool matches the asset. The six fields beside `verified` are the reported yield, from the issuer's price, rate or payouts.",
+                            "properties": {
+                              "poolId": {
+                                "type": "string",
+                                "example": "ad047a62-5c88-4b43-bf42-4e4d0858c53a",
+                                "description": "Id of the pool the reported yield is from. Joins to `id` on `/yields/v2/earn`."
+                              },
+                              "protocol": {
+                                "type": "string",
+                                "example": "plume-vaults",
+                                "description": "Slug of the pool's protocol."
+                              },
+                              "chain": {
+                                "type": "string",
+                                "example": "Plume Mainnet",
+                                "description": "Chain of the pool."
+                              },
+                              "apy": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 7.19,
+                                "description": "Latest reported yield."
+                              },
+                              "apy7d": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 7.18,
+                                "description": "Average reported yield over 7 days."
+                              },
+                              "apy30d": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 7.43,
+                                "description": "Average reported yield over 30 days."
+                              },
+                              "verified": {
+                                "type": "object",
+                                "nullable": true,
+                                "description": "The yield measured from a real holder's exit on chain, as on `/yields/v2/earn/verified`. `null` means no pool of the asset is verified, and a missing key means the verified feed could not be read.",
+                                "properties": {
+                                  "poolId": {
+                                    "type": "string",
+                                    "example": "31aa8e4b-fd5d-595f-9f05-61606eb4d385",
+                                    "description": "Id of the measured pool, which can be on another chain than the reported one. A pool read today or yesterday (UTC) comes before an older one, then the larger TVL."
+                                  },
+                                  "chain": {
+                                    "type": "string",
+                                    "example": "Ethereum",
+                                    "description": "Chain of the measured pool."
+                                  },
+                                  "apy1d": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "example": 8.49,
+                                    "description": "Measured yield over the last day. It can be negative."
+                                  },
+                                  "apy7d": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "example": 7.48,
+                                    "description": "Measured yield over 7 days."
+                                  },
+                                  "apy30d": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "example": 7.4,
+                                    "description": "Measured yield over 30 days."
+                                  },
+                                  "confidence": {
+                                    "type": "string",
+                                    "nullable": true,
+                                    "enum": ["high", "medium", "low", "conflict", null],
+                                    "example": "high",
+                                    "description": "How closely independent holders agreed on the redemption rate."
+                                  },
+                                  "asOf": {
+                                    "type": "string",
+                                    "example": "2026-12-23T16:49:11.000Z",
+                                    "description": "Time the measured windows end at. An old reading is still served, so check this date."
+                                  },
+                                  "stepAccrual": {
+                                    "type": "boolean",
+                                    "example": true,
+                                    "description": "Present, and `true`, only on a pool whose rate moves in steps. `asOf` is then the time of the last rate change."
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "statedRate": {
+                            "type": "object",
+                            "description": "The yearly coupon or rent the issuer states in the asset's terms, which nothing on chain has measured. Absent when the asset has none.",
+                            "properties": {
+                              "percent": {
+                                "type": "number",
+                                "example": 12.5,
+                                "description": "Yearly rate in percent."
+                              },
+                              "basis": {
+                                "type": "string",
+                                "enum": ["promised", "targeted"],
+                                "example": "promised",
+                                "description": "`promised` when the terms commit to the rate, `targeted` when they only aim for it."
+                              },
+                              "currency": {
+                                "type": "string",
+                                "nullable": true,
+                                "example": "USD",
+                                "description": "Code of the currency the rate is earned in."
+                              },
+                              "terms": {
+                                "type": "string",
+                                "nullable": true,
+                                "example": "107.5% of CDI",
+                                "description": "The issuer's wording of a floating rate or a range. `null` when there is none."
+                              },
+                              "maturity": {
+                                "type": "string",
+                                "nullable": true,
+                                "example": "2028-06-15",
+                                "description": "Date the asset matures. `null` when none is stated."
+                              },
+                              "source": {
+                                "type": "string",
+                                "example": "https://app.lend.xyz/operation/vouziers-commercial-units",
+                                "description": "The issuer's page or file that states the rate."
+                              },
+                              "asOf": {
+                                "type": "string",
+                                "example": "2026-12-23",
+                                "description": "Day the source was read."
+                              }
+                            }
                           },
                           "activeAumData": {
                             "type": "boolean",

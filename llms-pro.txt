@@ -1088,7 +1088,7 @@ Returns: {updatedAt, data}
 ### GET /rwa/current
 **Base URL:** `https://pro-api.llama.fi`
 List all current RWA assets
-Returns: array of {id, canonicalMarketId, ticker, assetName, assetGroup, primaryChain, chain, category, assetClass, rwaClassification, accessModel, issuer, parentPlatform, onChainMcap, activeAum, defiActiveTvl, price, activeAumData, coingeckoId, logo, status, statusSince, statusReason, successor}
+Returns: array of {id, canonicalMarketId, ticker, assetName, assetGroup, primaryChain, chain, category, assetClass, rwaClassification, accessModel, issuer, parentPlatform, onChainMcap, activeAum, defiActiveTvl, price, nativeYield, statedRate, activeAumData, coingeckoId, logo, status, statusSince, statusReason, successor}
 
 ### GET /rwa/stats
 **Base URL:** `https://pro-api.llama.fi`
