@@ -20561,7 +20561,127 @@
                       }
                     }
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id": "4441",
+                    "canonicalMarketId": "NFALCON",
+                    "ticker": "NFALCON",
+                    "assetName": "Nest FalconX CLO",
+                    "assetGroup": "Private Credit",
+                    "primaryChain": "Plume Mainnet",
+                    "chain": [
+                      "Plume Mainnet",
+                      "Ethereum"
+                    ],
+                    "category": [
+                      "Private Credit",
+                      "RWA Wrappers"
+                    ],
+                    "assetClass": [
+                      "Credit Pool"
+                    ],
+                    "rwaClassification": "RWA",
+                    "accessModel": "Permissionless",
+                    "issuer": "Nest DAO LLC",
+                    "parentPlatform": "Nest Credit",
+                    "onChainMcap": {
+                      "Plume Mainnet": 15452541,
+                      "Ethereum": 1602615
+                    },
+                    "activeAum": {
+                      "Plume Mainnet": 15452541,
+                      "Ethereum": 1602615
+                    },
+                    "defiActiveTvl": {
+                      "Ethereum": {
+                        "Morpho Blue": 86919,
+                        "Uniswap V4": 304
+                      }
+                    },
+                    "price": 1.0563,
+                    "nativeYield": {
+                      "poolId": "ad047a62-5c88-4b43-bf42-4e4d0858c53a",
+                      "protocol": "plume-vaults",
+                      "chain": "Plume Mainnet",
+                      "apy": 7.19,
+                      "apy7d": 7.18,
+                      "apy30d": 7.43,
+                      "verified": {
+                        "poolId": "31aa8e4b-fd5d-595f-9f05-61606eb4d385",
+                        "chain": "Ethereum",
+                        "apy1d": 8.49,
+                        "apy7d": 7.48,
+                        "apy30d": 7.4,
+                        "confidence": "high",
+                        "asOf": "2026-12-23T16:49:11.000Z"
+                      }
+                    },
+                    "activeAumData": true,
+                    "coingeckoId": "nest-falconx-clo",
+                    "logo": "https://icons.llamao.fi/icons/rwa/nfalcon?w=48&h=48",
+                    "status": "live"
+                  },
+                  {
+                    "id": "3967",
+                    "canonicalMarketId": "opLEND-2",
+                    "ticker": "opLEND-2",
+                    "assetName": "Lend Vouziers - Commercial Units",
+                    "assetGroup": "Real Estate",
+                    "primaryChain": "Ethereum",
+                    "chain": [
+                      "Ethereum",
+                      "Arbitrum",
+                      "Base",
+                      "BSC",
+                      "Linea",
+                      "Polygon",
+                      "Sonic"
+                    ],
+                    "category": [
+                      "Real Estate"
+                    ],
+                    "assetClass": [
+                      "RE Credit"
+                    ],
+                    "rwaClassification": "RWA",
+                    "accessModel": "Permissioned",
+                    "issuer": "Lend SA",
+                    "parentPlatform": "Lend",
+                    "onChainMcap": {
+                      "Ethereum": 291365,
+                      "Arbitrum": 0,
+                      "Base": 0,
+                      "BSC": 0,
+                      "Linea": 0,
+                      "Polygon": 6801,
+                      "Sonic": 91571
+                    },
+                    "activeAum": {
+                      "Ethereum": 291365,
+                      "Arbitrum": 0,
+                      "Base": 0,
+                      "BSC": 0,
+                      "Linea": 0,
+                      "Polygon": 6801,
+                      "Sonic": 91571
+                    },
+                    "defiActiveTvl": {},
+                    "price": 1.07,
+                    "statedRate": {
+                      "percent": 12.5,
+                      "basis": "promised",
+                      "currency": "USD",
+                      "terms": null,
+                      "maturity": null,
+                      "source": "https://app.lend.xyz/operation/vouziers-commercial-units",
+                      "asOf": "2026-12-23"
+                    },
+                    "activeAumData": true,
+                    "logo": "https://icons.llamao.fi/icons/rwa/oplend?w=48&h=48",
+                    "status": "live"
+                  }
+                ]
               }
             }
           }
@@ -21145,6 +21265,128 @@
                       }
                     }
                   }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "4441",
+                      "canonicalMarketId": "NFALCON",
+                      "ticker": "NFALCON",
+                      "assetName": "Nest FalconX CLO",
+                      "assetGroup": "Private Credit",
+                      "primaryChain": "Plume Mainnet",
+                      "chain": [
+                        "Plume Mainnet",
+                        "Ethereum"
+                      ],
+                      "category": [
+                        "Private Credit",
+                        "RWA Wrappers"
+                      ],
+                      "assetClass": [
+                        "Credit Pool"
+                      ],
+                      "rwaClassification": "RWA",
+                      "accessModel": "Permissionless",
+                      "issuer": "Nest DAO LLC",
+                      "parentPlatform": "Nest Credit",
+                      "onChainMcap": {
+                        "Plume Mainnet": 15452541,
+                        "Ethereum": 1602615
+                      },
+                      "activeAum": {
+                        "Plume Mainnet": 15452541,
+                        "Ethereum": 1602615
+                      },
+                      "defiActiveTvl": {
+                        "Ethereum": {
+                          "Morpho Blue": 86919,
+                          "Uniswap V4": 304
+                        }
+                      },
+                      "price": 1.0563,
+                      "nativeYield": {
+                        "poolId": "ad047a62-5c88-4b43-bf42-4e4d0858c53a",
+                        "protocol": "plume-vaults",
+                        "chain": "Plume Mainnet",
+                        "apy": 7.19,
+                        "apy7d": 7.18,
+                        "apy30d": 7.43,
+                        "verified": {
+                          "poolId": "31aa8e4b-fd5d-595f-9f05-61606eb4d385",
+                          "chain": "Ethereum",
+                          "apy1d": 8.49,
+                          "apy7d": 7.48,
+                          "apy30d": 7.4,
+                          "confidence": "high",
+                          "asOf": "2026-12-23T16:49:11.000Z"
+                        }
+                      },
+                      "activeAumData": true,
+                      "coingeckoId": "nest-falconx-clo",
+                      "logo": "https://icons.llamao.fi/icons/rwa/nfalcon?w=48&h=48",
+                      "status": "live"
+                    },
+                    {
+                      "id": "3967",
+                      "canonicalMarketId": "opLEND-2",
+                      "ticker": "opLEND-2",
+                      "assetName": "Lend Vouziers - Commercial Units",
+                      "assetGroup": "Real Estate",
+                      "primaryChain": "Ethereum",
+                      "chain": [
+                        "Ethereum",
+                        "Arbitrum",
+                        "Base",
+                        "BSC",
+                        "Linea",
+                        "Polygon",
+                        "Sonic"
+                      ],
+                      "category": [
+                        "Real Estate"
+                      ],
+                      "assetClass": [
+                        "RE Credit"
+                      ],
+                      "rwaClassification": "RWA",
+                      "accessModel": "Permissioned",
+                      "issuer": "Lend SA",
+                      "parentPlatform": "Lend",
+                      "onChainMcap": {
+                        "Ethereum": 291365,
+                        "Arbitrum": 0,
+                        "Base": 0,
+                        "BSC": 0,
+                        "Linea": 0,
+                        "Polygon": 6801,
+                        "Sonic": 91571
+                      },
+                      "activeAum": {
+                        "Ethereum": 291365,
+                        "Arbitrum": 0,
+                        "Base": 0,
+                        "BSC": 0,
+                        "Linea": 0,
+                        "Polygon": 6801,
+                        "Sonic": 91571
+                      },
+                      "defiActiveTvl": {},
+                      "price": 1.07,
+                      "statedRate": {
+                        "percent": 12.5,
+                        "basis": "promised",
+                        "currency": "USD",
+                        "terms": null,
+                        "maturity": null,
+                        "source": "https://app.lend.xyz/operation/vouziers-commercial-units",
+                        "asOf": "2026-12-23"
+                      },
+                      "activeAumData": true,
+                      "logo": "https://icons.llamao.fi/icons/rwa/oplend?w=48&h=48",
+                      "status": "live"
+                    }
+                  ]
                 }
               }
             }
