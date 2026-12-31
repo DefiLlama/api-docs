@@ -1088,7 +1088,7 @@ Returns: {updatedAt, data}
 ### GET /rwa/current
 **Base URL:** `https://pro-api.llama.fi`
 List all current RWA assets
-Returns: array of {id, canonicalMarketId, ticker, assetName, assetGroup, primaryChain, chain, category, assetClass, rwaClassification, accessModel, issuer, parentPlatform, onChainMcap, activeAum, defiActiveTvl, price, nativeYield, statedRate, activeAumData, coingeckoId, logo, status, statusSince, statusReason, successor}
+Returns: array of {id, canonicalMarketId, ticker, assetName, assetGroup, primaryChain, chain, category, assetClass, rwaClassification, accessModel, issuer, parentPlatform, onChainMcap, activeAum, defiActiveTvl, price, nativeYield, statedRate, spotVolume, spotMarkets, activeAumData, coingeckoId, logo, status, statusSince, statusReason, successor}
 
 ### GET /rwa/stats
 **Base URL:** `https://pro-api.llama.fi`
@@ -1133,6 +1133,18 @@ Returns: array of {timestamp}
 - **Stale asset:** it keeps its last value for up to 30 days, then leaves the sum.
 - **No smoothing:** stored values are shown as they are.
 - **Start:** a chain's column begins once any of its three metrics is above 0.
+
+### GET /rwa/spot-volume/{id}
+**Base URL:** `https://pro-api.llama.fi`
+Get the daily spot volume of an RWA asset
+
+**Parameters:**
+  - `id` (path, string, required) — The `id` of an asset from `/rwa/current`. Example: `89`
+Returns: array of {timestamp, total, cex, dex}
+**Response:** Each point adds up the asset's markets for that day.
+- **Today:** the running day is not listed. `spotVolume` on `/rwa/current` holds the trailing 24 hours.
+- **No trade:** a day on which the markets traded nothing is 0.
+- **Missing day:** a day no market was read has no point.
 
 ---
 
