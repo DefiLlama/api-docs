@@ -20524,6 +20524,79 @@
                           }
                         }
                       },
+                      "spotVolume": {
+                        "type": "object",
+                        "properties": {
+                          "total": {
+                            "type": "number",
+                            "nullable": true,
+                            "example": 2535824.7,
+                            "description": "The two sides together, adding the markets that were read."
+                          },
+                          "cex": {
+                            "type": "number",
+                            "nullable": true,
+                            "example": 2535824.7,
+                            "description": "Centralized exchanges. Null when the asset has no market there, or none that could be read and priced."
+                          },
+                          "dex": {
+                            "type": "number",
+                            "nullable": true,
+                            "example": null,
+                            "description": "DEXs, by order book or pool. Null when the asset has no market there, or none that could be read and priced."
+                          }
+                        },
+                        "description": "USD value of the asset's spot trades over the trailing 24 hours, on every chain together. 0 means its markets traded nothing. Absent when no spot market is known for the asset. The 24 hours of a pool DEX end a few hours before the read. A trade between two listed assets counts for both, so adding assets up can count it twice."
+                      },
+                      "spotMarkets": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "venue": {
+                              "type": "string",
+                              "example": "Bybit",
+                              "description": "The name of the exchange, or of the DEX's protocol on DefiLlama."
+                            },
+                            "slug": {
+                              "type": "string",
+                              "nullable": true,
+                              "example": "bybit",
+                              "description": "On a market with a `chain`, the slug of the DEX's protocol, as in `/api/protocol/{protocol}`. On any other market, the exchange's slug, as in `/exchanges/v1/exchange/{slug}/markets`. Null when DefiLlama does not list the DEX."
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": ["cex", "dex"],
+                              "example": "cex"
+                            },
+                            "pair": {
+                              "type": "string",
+                              "nullable": true,
+                              "example": "USDY/USDT",
+                              "description": "The pair, with the asset first on a pool. A token of a pool that DefiLlama does not know under its symbol is followed by its short address, as in `GPRO/GPRO (CUHZfD...pump)`. Null on the pools of a DEX on one chain that each hold under 1% of the asset's DEX volume, which are added together."
+                            },
+                            "url": {
+                              "type": "string",
+                              "nullable": true,
+                              "example": "https://www.bybit.com/trade/spot/USDY/USDT",
+                              "description": "The pair's page on the exchange, or the pool's page on its DEX or on the chain's explorer. Null on the pools added together."
+                            },
+                            "chain": {
+                              "type": "string",
+                              "nullable": true,
+                              "example": null,
+                              "description": "The chain of a pool DEX. Null on an exchange and on an order book DEX."
+                            },
+                            "volume24h": {
+                              "type": "number",
+                              "nullable": true,
+                              "example": 1520340.25,
+                              "description": "USD traded over the trailing 24 hours. Null when it could not be read or priced."
+                            }
+                          }
+                        },
+                        "description": "The markets `spotVolume` adds up, one row per exchange pair and per pool, largest volume first. Absent when no spot market is known for the asset."
+                      },
                       "activeAumData": {
                         "type": "boolean",
                         "example": true
@@ -21226,6 +21299,79 @@
                               }
                             }
                           },
+                          "spotVolume": {
+                            "type": "object",
+                            "properties": {
+                              "total": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 2535824.7,
+                                "description": "The two sides together, adding the markets that were read."
+                              },
+                              "cex": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": 2535824.7,
+                                "description": "Centralized exchanges. Null when the asset has no market there, or none that could be read and priced."
+                              },
+                              "dex": {
+                                "type": "number",
+                                "nullable": true,
+                                "example": null,
+                                "description": "DEXs, by order book or pool. Null when the asset has no market there, or none that could be read and priced."
+                              }
+                            },
+                            "description": "USD value of the asset's spot trades over the trailing 24 hours, on every chain together. 0 means its markets traded nothing. Absent when no spot market is known for the asset. The 24 hours of a pool DEX end a few hours before the read. A trade between two listed assets counts for both, so adding assets up can count it twice."
+                          },
+                          "spotMarkets": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "venue": {
+                                  "type": "string",
+                                  "example": "Bybit",
+                                  "description": "The name of the exchange, or of the DEX's protocol on DefiLlama."
+                                },
+                                "slug": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "example": "bybit",
+                                  "description": "On a market with a `chain`, the slug of the DEX's protocol, as in `/api/protocol/{protocol}`. On any other market, the exchange's slug, as in `/exchanges/v1/exchange/{slug}/markets`. Null when DefiLlama does not list the DEX."
+                                },
+                                "kind": {
+                                  "type": "string",
+                                  "enum": ["cex", "dex"],
+                                  "example": "cex"
+                                },
+                                "pair": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "example": "USDY/USDT",
+                                  "description": "The pair, with the asset first on a pool. A token of a pool that DefiLlama does not know under its symbol is followed by its short address, as in `GPRO/GPRO (CUHZfD...pump)`. Null on the pools of a DEX on one chain that each hold under 1% of the asset's DEX volume, which are added together."
+                                },
+                                "url": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "example": "https://www.bybit.com/trade/spot/USDY/USDT",
+                                  "description": "The pair's page on the exchange, or the pool's page on its DEX or on the chain's explorer. Null on the pools added together."
+                                },
+                                "chain": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "example": null,
+                                  "description": "The chain of a pool DEX. Null on an exchange and on an order book DEX."
+                                },
+                                "volume24h": {
+                                  "type": "number",
+                                  "nullable": true,
+                                  "example": 1520340.25,
+                                  "description": "USD traded over the trailing 24 hours. Null when it could not be read or priced."
+                                }
+                              }
+                            },
+                            "description": "The markets `spotVolume` adds up, one row per exchange pair and per pool, largest volume first. Absent when no spot market is known for the asset."
+                          },
                           "activeAumData": {
                             "type": "boolean",
                             "example": true
@@ -21497,6 +21643,69 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/rwa/spot-volume/{id}": {
+      "get": {
+        "tags": ["RWA"],
+        "x-api-plan-only": true,
+        "summary": "Get the daily spot volume of an RWA asset",
+        "description": "Returns the USD value of an asset's spot trades for each closed UTC day, on every chain together, oldest day first.\n\n**Response:** Each point adds up the asset's markets for that day.\n- **Today:** the running day is not listed. `spotVolume` on `/rwa/current` holds the trailing 24 hours.\n- **No trade:** a day on which the markets traded nothing is 0.\n- **Missing day:** a day no market was read has no point.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `id` of an asset from `/rwa/current`.",
+            "schema": {
+              "type": "string",
+              "example": "89"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daily spot volume, ascending by day",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "timestamp": {
+                        "type": "integer",
+                        "example": 1797897600,
+                        "description": "Unix seconds at 00:00 UTC of the day."
+                      },
+                      "total": {
+                        "type": "number",
+                        "nullable": true,
+                        "example": 2537175.95,
+                        "description": "The two sides together, adding the markets that were read."
+                      },
+                      "cex": {
+                        "type": "number",
+                        "nullable": true,
+                        "example": 2537175.95,
+                        "description": "Centralized exchanges. Null when no market there was read and priced for the day."
+                      },
+                      "dex": {
+                        "type": "number",
+                        "nullable": true,
+                        "example": null,
+                        "description": "DEXs. Null when no market there was read and priced for the day, and on every day until the asset's history of pool trades is complete."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown asset, or an asset without a closed day of spot volume"
           }
         }
       }
